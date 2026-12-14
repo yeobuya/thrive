@@ -125,9 +125,13 @@ public partial class SpaceFleet : Node3D, IEntityWithNameLabel, IStrategicUnit
         IsPlayerFleet = playerFleet;
     }
 
-    public override void _Process(double delta)
+    /// <summary>
+    ///   Processes this fleet. Called by the stage so that the stage speed multiplier is applied.
+    /// </summary>
+    /// <param name="delta">Elapsed (game) time</param>
+    public void ProcessFleet(float delta)
     {
-        this.ProcessOrderQueue((float)delta);
+        this.ProcessOrderQueue(delta);
     }
 
     public void AddShip(UnitType unit)
@@ -147,11 +151,6 @@ public partial class SpaceFleet : Node3D, IEntityWithNameLabel, IStrategicUnit
     public void OnSelectedThroughLabel()
     {
         EmitSignal(SignalName.OnSelected, this);
-    }
-
-    public void OnDestroyed()
-    {
-        AliveMarker.Alive = false;
     }
 
     /// <summary>

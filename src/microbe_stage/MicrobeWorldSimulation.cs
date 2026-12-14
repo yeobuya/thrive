@@ -13,7 +13,7 @@ using World = Arch.Core.World;
 /// </summary>
 public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
 {
-    public const ushort SERIALIZATION_VERSION = 2;
+    public const ushort SERIALIZATION_VERSION = 3;
 
     // Base systems
     private AnimationControlSystem animationControlSystem = null!;
@@ -162,7 +162,7 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
             // Add new SpecializationFactor component to all microbes as that is required to support older saves
 
             var microbes = new List<Entity>();
-            instance.entities.Query(new QueryDescription().WithAll<CellProperties>(), microbes.Add);
+            instance.Entities.Query(new QueryDescription().WithAll<CellProperties>(), microbes.Add);
 
             foreach (var microbe in microbes)
             {
@@ -177,6 +177,9 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
                 }
             }
         }
+
+        if (version < 3)
+            ApplySizePenaltyToOldMulticellularCells(instance);
 
         return instance;
     }
@@ -225,19 +228,19 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
         countLimitedDespawnSystem = new CountLimitedDespawnSystem(this, EntitySystem);
         damageCooldownSystem = new DamageCooldownSystem(EntitySystem);
         damageOnTouchSystem = new DamageOnTouchSystem(this, EntitySystem);
-        disallowPlayerBodySleepSystem = new DisallowPlayerBodySleepSystem(physics, EntitySystem);
+        disallowPlayerBodySleepSystem = new DisallowPlayerBodySleepSystem(Physics, EntitySystem);
         entityLightSystem = new EntityLightSystem(EntitySystem);
         entityMaterialFetchSystem = new EntityMaterialFetchSystem(EntitySystem);
         fadeOutActionSystem = new FadeOutActionSystem(this, cloudSystem, EntitySystem);
         pathBasedSceneLoader = new PathBasedSceneLoader(EntitySystem);
-        physicsBodyControlSystem = new PhysicsBodyControlSystem(physics, EntitySystem);
-        physicsBodyDisablingSystem = new PhysicsBodyDisablingSystem(physics, EntitySystem);
+        physicsBodyControlSystem = new PhysicsBodyControlSystem(Physics, EntitySystem);
+        physicsBodyDisablingSystem = new PhysicsBodyDisablingSystem(Physics, EntitySystem);
         physicsBodyCreationSystem =
             new PhysicsBodyCreationSystem(this, physicsBodyDisablingSystem, EntitySystem);
         physicsCollisionManagementSystem =
-            new PhysicsCollisionManagementSystem(physics, EntitySystem);
+            new PhysicsCollisionManagementSystem(Physics, EntitySystem);
         physicsSensorSystem = new PhysicsSensorSystem(this, EntitySystem);
-        physicsUpdateAndPositionSystem = new PhysicsUpdateAndPositionSystem(physics, EntitySystem);
+        physicsUpdateAndPositionSystem = new PhysicsUpdateAndPositionSystem(Physics, EntitySystem);
         collisionShapeLoaderSystem = new CollisionShapeLoaderSystem(EntitySystem);
         predefinedVisualLoaderSystem = new PredefinedVisualLoaderSystem(EntitySystem);
 
@@ -320,14 +323,14 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
 
         CloudSystem = cloudSystem;
 
-        physics.RemoveGravity();
+        Physics.RemoveGravity();
 
         RunSystemInits();
 
         OnInitialized();
 
         // In case this is loaded from a save, ensure the next save has correct ignore entities
-        entitiesToNotSave.SetExtraIgnoreSource(queuedForDelete);
+        EntitiesToNotSave.SetExtraIgnoreSource(QueuedForDelete);
     }
 
     /// <summary>
@@ -476,7 +479,7 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
     protected override void Dispose(bool disposing)
     {
         // Must disable recording to avoid disposing exceptions from metrics reporting
-        physics.DisablePhysicsTimeRecording = true;
+        Physics.DisablePhysicsTimeRecording = true;
         WaitForStartedPhysicsRun();
 
         if (disposing)
@@ -574,5 +577,48 @@ public partial class MicrobeWorldSimulation : WorldSimulationWithPhysics
         }
 
         base.Dispose(disposing);
+    }
+
+    /// <summary>
+    ///   Upgrades older saves to apply the organism size penalty to existing multicellular cells. Their stored
+    ///   specialization doesn't include the penalty, and they wouldn't otherwise get it until respawned.
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     This also recalculates storage capacity from the total specialization as older versions only used the cell
+    ///     type specialization for it.
+    ///   </para>
+    /// </remarks>
+    private static void ApplySizePenaltyToOldMulticellularCells(MicrobeWorldSimulation instance)
+    {
+        var cells = new List<Entity>();
+        instance.Entities.Query(new QueryDescription().WithAll<MulticellularSpeciesMember, SpecializationFactor,
+            MicrobeEnvironmentalEffects, BioProcesses, OrganelleContainer, CompoundStorage>(), cells.Add);
+
+        foreach (var cell in cells)
+        {
+            // Spores are exempt from the penalty
+            if (cell.Has<MulticellularGrowth>() && cell.Get<MulticellularGrowth>().IsASpore)
+                continue;
+
+            // Old saves are always upgraded to have a size cost multiplier of 1 (see WorldGenerationSettings), so
+            // that is used here as world settings are not available here
+            var sizePenalty = cell.Get<MulticellularSpeciesMember>().Species.GetSizePenaltyMultiplier(1.0f);
+
+            ref var specialization = ref cell.Get<SpecializationFactor>();
+            specialization.TotalSpecializationBonus *= sizePenalty;
+
+            ref var environmentalEffects = ref cell.Get<MicrobeEnvironmentalEffects>();
+            environmentalEffects.ProcessSpeedModifier *= sizePenalty;
+            cell.Get<BioProcesses>().OverallSpeedModifier = environmentalEffects.ProcessSpeedModifier;
+
+            ref var organelleContainer = ref cell.Get<OrganelleContainer>();
+            if (organelleContainer.Organelles == null)
+                continue;
+
+            organelleContainer.CalculateOrganelleLayoutStatistics(specialization.TotalSpecializationBonus);
+            organelleContainer.UpdateCompoundBagStorageFromOrganelles(ref cell.Get<CompoundStorage>(),
+                specialization.TotalSpecializationBonus);
+        }
     }
 }

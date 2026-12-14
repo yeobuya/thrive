@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-30 15:45+0200\n"
-"PO-Revision-Date: 2026-10-26 07:58+0000\n"
-"Last-Translator: Frank <fsanchezflorido@gmail.com>\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-12-10 09:45+0000\n"
+"Last-Translator: Pedri17 <pedrojalda@gmail.com>\n"
 "Language-Team: Spanish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/es/>\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -111,7 +111,7 @@ msgid "ACTOMYOSIN"
 msgstr "Actomiosina"
 
 msgid "ACTOMYOSIN_DESCRIPTION"
-msgstr "La actomyosinas son estructuras musculares simples que las colonias celulares pueden usar para arrastrarse o girar con mayor eficacia. No están disponibles para membranas de tipo pared, ya que dependen de la flexión de la colonia para funcionar. Como resultado, son más efectivas cuando hay solo una por célula, pero muchas células de la colonia tienen este orgánulo."
+msgstr "Las actomiosinas son estructuras musculares simples que las colonias celulares pueden emplear para desplazarse de forma más eficaz en una dirección o para rotar. No están disponibles para membranas de tipo pared, ya que dependen de la flexión de la colonia para funcionar. Como resultado de ello, son más efectivas cuando hay una sola por célula, pero muchas células de la colonia tienen este orgánulo."
 
 msgid "ACTOMYOSIN_PROCESSES_DESCRIPTION"
 msgstr "Aumenta la velocidad de movimiento base y la tasa de rotación de la colonia celular."
@@ -245,7 +245,7 @@ msgid "ANTI_ALIASING_MODE"
 msgstr "Modo de suavizado:"
 
 msgid "ANTI_ALIASING_MSAA"
-msgstr "MSAA:"
+msgstr "MSAA"
 
 msgid "ANTI_ALIASING_TAA"
 msgstr "TAA"
@@ -347,6 +347,7 @@ msgstr "Sin sulfuro de hidrógeno"
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Sin hierro"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Con todos los compuestos requeridos"
 
@@ -399,6 +400,14 @@ msgstr "(porcentaje del cambio de población que la auto-evo aplica a la especie
 
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Autoguardado durante el juego"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "Orden de crecimiento"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "(Si es habilitado, limita la cantidad necesaria de compuestos; si no, solo los compuestos disponibles limitan la velocidad de crecimiento)"
 
 msgid "AUTO_EVO"
 msgstr "Auto-Evo"
@@ -703,6 +712,9 @@ msgstr "No se puede reducir el poder cerebral para volver a estadios anteriores"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "No se puede escribir el guardado"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr "No se puede cargar el mod porque es incompatible con esta versión de Thrive: {0}"
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "No fue posible cargar la información del mod {0}"
 
@@ -732,6 +744,9 @@ msgstr "Muy poco"
 
 msgid "CAUTIOUS"
 msgstr "Cautelosa"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr "Cada célula de cavidad necesita al menos {0} posiciones vecinas ocupadas por células de la estructura principal."
 
 msgid "CELL"
 msgstr "Célula"
@@ -787,16 +802,29 @@ msgstr "En esta pestaña puedes ver la disposición actual completa que se usa p
 msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr "Haz clic en una célula para empezar a moverla. Mueve las células a las posiciones que prefieras. Todas las células deben seguir conectadas y permanecer cerca de donde se supone que deben estar en la estructura. Editar los orgánulos puede causar superposiciones que también deben corregirse antes de que la disposición manual sea válida. Salir del modo de disposición manual descarta todos los cambios realizados en ella."
 
+msgid "CELL_IS_CAVITY"
+msgstr "Es Cavidad"
+
+msgid "CELL_IS_CAVITY_TOOLTIP"
+msgstr ""
+"Cuando una célula es una cavidad, permite que otras células pasen a través de ella y proporciona bonificaciones por adyacencia.\n"
+"Sin embargo, una célula de cavidad necesita suficiente soporte en la mayoría de sus lados para estar correctamente unida.\n"
+"Además, la primera célula no puede ser una célula de cavidad."
+
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
 "En multicelular, esto muestra el bono de especialización promedio de todas las células, incluidos los bonos de adyacencia.\n"
 "El bono actual es {0}% de {1} células.\n"
 "El tipo más especializado es {3} con un bono de {2}%.\n"
 "Para aumentar esto, haz que los tipos de célula estén más especializados, añade más del tipo de célula más especializada\n"
-"o coloca células del mismo tipo adyacentes entre sí."
+"o coloca células del mismo tipo adyacentes entre sí.\n"
+"Esto no incluye la penalización por tamaño del organismo, que se muestra por separado y reduce la bonificación final."
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr "Por favor, espera, se está calculando la disposición del cuerpo"
+
+msgid "CELL_SIZE"
+msgstr "Tamaño de célula"
 
 msgid "CELL_SPECIALIZATION_TOOLTIP"
 msgstr ""
@@ -831,6 +859,9 @@ msgstr "Ya existe un tipo de célula con ese nombre"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Las notas de cambios son demasiado largas"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr "La GPU empleada se puede cambiar desde el Laucher de Thrive"
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr "Cambiar tipo de Membrana"
@@ -1040,6 +1071,12 @@ msgstr "Propulsión base de la colonia"
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "Esta pestaña permite establecer el orden en que crecen las células de la colonia, siendo la primera célula del orden la célula raíz (o célula brote). Puedes usar esto para priorizar el crecimiento de células más cruciales o para asegurar que la producción y el consumo de la colonia estén adecuadamente equilibrados."
 
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Rotación de la colonia por Orgánulos"
+
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Propulsión de la colonia por Orgánulos"
+
 msgid "COLOUR"
 msgstr "Color"
 
@@ -1190,6 +1227,22 @@ msgstr "Alto"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Bajo"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Bajo"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Muy alto"
@@ -1585,17 +1638,14 @@ msgstr "Pelaje"
 msgid "CREATURE_SKIN_TYPE_PEPPER"
 msgstr ""
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_PLAIN"
-msgstr "Puedes crear nuevos tipos de células duplicando un tipo existente con un nuevo nombre. Los tipos de célula pueden modificarse para especializarse en diferentes roles. Cuando modificas un tipo de célula, todas las células de ese tipo se verán afectadas."
+msgstr "Uniforme"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_SCALES"
-msgstr "Crear Nueva Partida"
+msgstr "Escamas"
 
-#, fuzzy
 msgid "CREATURE_SKIN_TYPE_SKIN"
-msgstr "Puedes crear nuevos tipos de células duplicando un tipo existente con un nuevo nombre. Los tipos de célula pueden modificarse para especializarse en diferentes roles. Cuando modificas un tipo de célula, todas las células de ese tipo se verán afectadas."
+msgstr "Piel"
 
 msgid "CREDITS"
 msgstr "Créditos"
@@ -1614,24 +1664,22 @@ msgstr ""
 msgid "CURRENT_DEVELOPERS"
 msgstr "Desarrolladores actuales"
 
-#, fuzzy
 msgid "CURRENT_DILUTION"
-msgstr "POSICIÓN ACTUAL"
+msgstr "Evento actual de dilución"
 
-#, fuzzy
 msgid "CURRENT_DILUTION_TOOLTIP"
-msgstr "POSICIÓN ACTUAL"
+msgstr ""
+"Compuestos han sido diluidos.\n"
+"Se disminuye la concentración de:"
 
 msgid "CURRENT_LOCATION_CAPITAL"
 msgstr "POSICIÓN ACTUAL"
 
-#, fuzzy
 msgid "CURRENT_PARTICLES_ALL"
-msgstr "POSICIÓN ACTUAL"
+msgstr "Todas"
 
-#, fuzzy
 msgid "CURRENT_PARTICLES_CIRCLES_ONLY"
-msgstr "Nada en investigación"
+msgstr "Solo círculos"
 
 #, fuzzy
 msgid "CURRENT_PARTICLES_NONE"
@@ -1745,17 +1793,14 @@ msgstr "Reducir el tamaño del objeto"
 msgid "DEFAULT_AUDIO_OUTPUT_DEVICE"
 msgstr "Dispositivo de salida predeterminado"
 
-#, fuzzy
 msgid "DEFAULT_GAMETE_B_CELL_TYPE_NAME"
-msgstr "Crea un nuevo tipo de célula"
+msgstr "Gameto B"
 
-#, fuzzy
 msgid "DEFAULT_GAMETE_CELL_TYPE_NAME"
-msgstr "Crea un nuevo tipo de célula"
+msgstr "Gameto"
 
-#, fuzzy
 msgid "DEFAULT_SPORE_CELL_TYPE_NAME"
-msgstr "Crea un nuevo tipo de célula"
+msgstr "Espora"
 
 msgid "DELETE"
 msgstr "Eliminar"
@@ -1855,7 +1900,7 @@ msgid "DIFFICULTY"
 msgstr "Dificultad"
 
 #, fuzzy
-msgid "DIFFICULTY_DETAILS_STRING"
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
 msgstr ""
 "Dificultad: {0}\n"
 "Multiplicador de coste de mutación: {1}\n"
@@ -1867,6 +1912,18 @@ msgstr ""
 "Nube de glucosa de regalo al salir del editor: {7}\n"
 "Ganar progreso de reproducción pasivamente: {8}\n"
 "Limitar el crecimiento del uso de compuestos: {9}"
+
+msgid "DIFFICULTY_DETAILS_STRING"
+msgstr ""
+"Dificultad: {0}\n"
+"Multiplicador del coste de mutación: {1}\n"
+"Velocidad de mutación de la IA: {2}\n"
+"Densidad de nubes de compuestos: {3}\n"
+"Penalización de población tras muerte del jugador: {4}\n"
+"Retención ambiental de la glucosa: {5}\n"
+"Multiplicador de coste de la osmorregulación: {6}\n"
+"Nube de glucosa de regalo al salir del editor: {7}\n"
+"Ganar progreso de reproducción pasivamente: {8}"
 
 msgid "DIFFICULTY_PRESET"
 msgstr "Dificultad predeterminada"
@@ -1883,9 +1940,8 @@ msgstr "Difícil"
 msgid "DIFFICULTY_PRESET_NORMAL"
 msgstr "Normal"
 
-#, fuzzy
 msgid "DIFFICULTY_PRESET_VERY_EASY"
-msgstr "Fácil"
+msgstr "Muy fácil"
 
 msgid "DIGESTION_EFFICIENCY"
 msgstr "Eficiencia de digestion"
@@ -1975,9 +2031,8 @@ msgstr "Aplicar distorsión a los fondos Microbio"
 msgid "DISPLAY_BACKGROUND_PARTICLES"
 msgstr "Mostrar particular de fondo"
 
-#, fuzzy
 msgid "DISPLAY_DRIVER_DIRECT3D"
-msgstr "OpenGL"
+msgstr "DirectX"
 
 #, fuzzy
 msgid "DISPLAY_DRIVER_METAL"
@@ -1996,9 +2051,8 @@ msgstr "Modo de visualización:"
 msgid "DISPLAY_PART_NAMES"
 msgstr "Mostrar nombre de botones durante selección de partes"
 
-#, fuzzy
 msgid "DISPLAY_SELECTION"
-msgstr "La lipasa permite que la célula disuelva varios tipos de membranas. Tu célula ya produce algunas de las enzimas necesarias, pero el Lisosoma hace que este proceso sea mas efectivo."
+msgstr "Monitor:"
 
 msgid "DISSOLVED_COMPOUND_FOOD_SOURCE"
 msgstr "Fuente de alimento ambiental distribuida uniformemente de {0}"
@@ -2182,6 +2236,15 @@ msgstr ""
 "Para continuar, selecciona una parte del panel de la izquierda. Luego apreta click izquierdo al lado del hexágono para ubicarla. Puedes rotar partes con [thrive:input]e_rotate_left[/thrive:input] and [thrive:input]e_rotate_right[/thrive:input]."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"Este es el editor celular, donde vas a poder evolucionar tu especie gastanto punto de mutación (PM). Cada generación tendrás siempre 100 PM para gastar así que no te molestes en guardarlos!\n"
+"\n"
+"El hexágono en el centro de tu pantalla es tu célula, la cual está compuesta por una única parte de citoplasma.\n"
+"\n"
+"Para continuar, selecciona una parte del panel de la izquierda. Luego apreta click izquierdo al lado del hexágono para ubicarla. Puedes rotar partes con [thrive:input]e_rotate_left[/thrive:input] and [thrive:input]e_rotate_right[/thrive:input]."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "Este es el editor celular, donde vas a poder evolucionar tu especie gastanto punto de mutación (PM). Cada generación tendrás siempre 100 PM para gastar así que no te molestes en guardarlos!\n"
@@ -2219,6 +2282,15 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"Este es el editor celular, donde vas a poder evolucionar tu especie gastanto punto de mutación (PM). Cada generación tendrás siempre 100 PM para gastar así que no te molestes en guardarlos!\n"
+"\n"
+"El hexágono en el centro de tu pantalla es tu célula, la cual está compuesta por una única parte de citoplasma.\n"
+"\n"
+"Para continuar, selecciona una parte del panel de la izquierda. Luego apreta click izquierdo al lado del hexágono para ubicarla. Puedes rotar partes con [thrive:input]e_rotate_left[/thrive:input] and [thrive:input]e_rotate_right[/thrive:input]."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Este es el editor celular, donde vas a poder evolucionar tu especie gastanto punto de mutación (PM). Cada generación tendrás siempre 100 PM para gastar así que no te molestes en guardarlos!\n"
 "\n"
@@ -2640,6 +2712,9 @@ msgstr "Lanzar toxinas"
 
 msgid "FIRE_TOXIN_TOOLTIP"
 msgstr "Proyectil de toxina de fuego que causa daño a las células golpeadas"
+
+msgid "FIRST_CELL_CANNOT_BE_CAVITY"
+msgstr ""
 
 msgid "FLAGELLUM"
 msgstr "Flagelo"
@@ -3076,9 +3151,11 @@ msgstr "{0} (x{1})"
 msgid "HYDROGENASE"
 msgstr "Hidrogenasa"
 
+#, fuzzy
 msgid "HYDROGENASE_DESCRIPTION"
 msgstr "Fermenta [thrive:compound type=\\\"glucose\\\"][/thrive:compound] para ganar energía y produce derivados como Hidrógeno. Más efectivo con bajos niveles de [thrive:compound type=\\\"oxygen\\\"][/thrive:compound] que las metabolosomas. Muchos organismos en ambientes anóxicos las utilizan como fuente primaria de energía."
 
+#, fuzzy
 msgid "HYDROGENASE_PROCESSES_DESCRIPTION"
 msgstr "Convierte [thrive:compound type=\\\"glucose\\\"][/thrive:compound] en [thrive:compound type=\\\"atp\\\"][/thrive:compound]."
 
@@ -3089,6 +3166,7 @@ msgstr "Hidrogenasa"
 msgid "HYDROGENOSOME_DESCRIPTION"
 msgstr "Utiliza hidrógeno para obtener energía de [thrive:compound type=«glucosa\\»][/thrive:compound]. Más eficaz en niveles bajos de [thrive:compound type=«oxígeno»][/thrive:compound] que los metabolosomas. Muchos organismos en ambientes anóxicos lo utilizan como fuente primaria de energía."
 
+#, fuzzy
 msgid "HYDROGENOSOME_PROCESSES_DESCRIPTION"
 msgstr "Convierte [thrive:compound type=\\\"glucose\\\"][/thrive:compound] en [thrive:compound type=\\\"atp\\\"][/thrive:compound]."
 
@@ -4369,6 +4447,13 @@ msgstr ""
 "Sigue la línea desde tu célula hacia la glucosa."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Consigue glucosa (nubes blancas) al moverte hacia ella.\n"
+"Tu célula necesita glucosa para producir energía, y por lo tanto, sobrevivir.\n"
+"Sigue la línea desde tu célula hacia la glucosa."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Consigue glucosa (nubes blancas) al moverte hacia ella.\n"
@@ -4504,6 +4589,14 @@ msgstr "Cantidad mínima para detectar:"
 msgid "MINIMUM_VERSION"
 msgstr "Versión mínima:"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "Población Total:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "Población Total:"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "¡No se pueden mostrar menos de {0} dataset(s)!"
 
@@ -4587,6 +4680,9 @@ msgstr "{0}: el método de descarga del ensamblaje del mod ha fallado"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: el mod especificado clase \"{1}\" no se ha encontrado en el ensamblaje del mod"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: el método de inicialización de ensamblaje del mod ha fallado"
 
@@ -4595,6 +4691,9 @@ msgstr "{0}: el método de inicialización de ensamblaje del mod ha fallado con 
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: error en la carga del ensamblaje con excepción de: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: el método de descarga del ensamblaje del mod ha fallado"
@@ -4605,14 +4704,32 @@ msgstr "{0}: el método de descarga del ensamblaje del mod con excepción de: {1
 msgid "MOD_AUTHOR"
 msgstr "Autor del Mod:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Creación de Mod Fallida"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Descripción:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Descripción Larga del Mod:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: el método de inicialización de ensamblaje del mod ha fallado con excepción de: {1}"
@@ -4626,14 +4743,29 @@ msgstr "{0}: no tiene recursos que se puedan cargar"
 msgid "MOD_ICON_FILE"
 msgstr "Archivo del ícono:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "URL de Información del Mod:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Nombre Interno (de Carpeta):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licencia del Mod:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Errores de carga de mod"
@@ -4653,17 +4785,32 @@ msgstr "Uno o más mods requieren reiniciar el juego para cargarse o descargarse
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Versión máxima de Thrive soportada:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Versión mínima de Thrive requerida:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Nombre del Mod:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Archivo .pck del Mod:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Versión de Thrive recomendada:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod por cargar:"
@@ -4673,6 +4820,9 @@ msgstr "Cargador de Mods"
 
 msgid "MOD_VERSION"
 msgstr "Versión:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5084,6 +5234,9 @@ msgstr "Noviembre"
 msgid "NO_AI"
 msgstr "Sin IA"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Sin Datos que Mostrar"
 
@@ -5306,6 +5459,10 @@ msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr "Ataca a otras células con esto."
 
 #, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Puede usarse para atacar a otras células o para defenderse de sus toxinas."
+
+#, fuzzy
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Multicelular avanzado"
 
@@ -5360,6 +5517,10 @@ msgstr ""
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(ADVERTENCIA: la fotosíntesis se vuelve mucho menos viable)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "El valor usado para generar el planeta, debe ser un numero positivo"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Estadísticas del Organismo"
@@ -5832,6 +5993,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "Procesos celulares"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "Procesos celulares"
 
 #, fuzzy
@@ -6335,6 +6500,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr "Escalado inversamente"
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Tomar una captura de pantalla"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Guardado fallido"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Efectos externos:"
 
@@ -6481,6 +6654,34 @@ msgstr "Gana progreso passivo de reproducción"
 msgid "SFX_VOLUME"
 msgstr "Volumen de efectos"
 
+#, fuzzy
+msgid "SHADOW_FILTERING"
+msgstr "Filtro Anisotrópico:"
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Exportar los datos de todos los mundos en formato de valores separados por comas (csv)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Exportar los datos de todos los mundos en formato de valores separados por comas (csv)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Auto ({0}x{1})"
+
 msgid "SHIFT"
 msgstr "Shift"
 
@@ -6606,6 +6807,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Tamaño:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Multiplicador de costo de mutación"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(Costo de orgánulos, membranas, y otros objetos en el editor)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Tamaño:"
 
 msgid "SLIDESHOW"
@@ -7484,6 +7697,20 @@ msgstr ""
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr "Flexibilidad:"
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr ""
+"[b]Especies[/b]\n"
+"  {0}:{1}\n"
+"[b]Generaciones[/b]\n"
+"  {2}\n"
+"[b]Población[/b]\n"
+"  {3}\n"
+"[b]Color[/b]\n"
+"  #{4}\n"
+"[b]Comportamiento[/b]\n"
+"  {5}"
+
 msgid "TOOLS"
 msgstr "Herramientas"
 
@@ -7827,6 +8054,15 @@ msgstr ""
 "\n"
 "\n"
 "Cuando está llena, una célula no puede engullir más cosas. Para continuar engullendo, espera a que uno o más objetos previamente engullidos sean completamente digeridos."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Engulle objetos pasando por encima de ellos en el modo engullir. Actívalo presionando[thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Puedes desactivar el modo engullir una vez el objeto esté siendo ingerido por tu célula.\n"
+"\n"
+"Sigue la línea desde tu célula hasta el objeto engullible más cercano."
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
@@ -8552,6 +8788,7 @@ msgstr "Solo disponible desde la Fase Multicelular en adelante."
 msgid "WIKI_AXON_SCIENTIFIC_BACKGROUND"
 msgstr "Todavía por ser anunciado"
 
+#, fuzzy
 msgid "WIKI_AXON_STRATEGY"
 msgstr "Añadir [b]Axones[/b] es esencial para alcanzar fases futuras. Recomendamos añadir por lo menos un [b]Axón[/b] a varios tipos de células en tu organismo multicelular, pero añadir mas de una es redundante. Por el momento, mas[b]Axones[/b] no proveen ventaja extra."
 

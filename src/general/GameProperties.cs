@@ -139,7 +139,8 @@ public class GameProperties : IArchivable
             var finalSpecies = game.GameWorld.ChangeSpeciesToMulticellular(playerSpecies, !freebuild);
 
             // Make the player species match tolerances as they may have changed due to the species change
-            GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null);
+            GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null,
+                game.GameWorld.WorldSettings);
         }
 
         // TODO: generate multicellular species for freebuild
@@ -171,7 +172,8 @@ public class GameProperties : IArchivable
         MakeCellPlacementMakeSenseForMacroscopic(earlySpecies);
         var finalSpecies = game.GameWorld.ChangeSpeciesToMacroscopic(earlySpecies);
 
-        GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null);
+        GameWorld.SetSpeciesInitialTolerances(finalSpecies, game.GameWorld.Map, null,
+            game.GameWorld.WorldSettings);
 
         game.EnterPrototypes();
 
@@ -459,16 +461,16 @@ public class GameProperties : IArchivable
         playerSpecies.Organelles.RemoveHexAt(new Hex(0, 0), workMemory1);
 
         playerSpecies.Organelles.AddFast(new OrganelleTemplate(simulationParameters.GetOrganelleType("bindingAgent"),
-            new Hex(0, 2), 0), workMemory1, workMemory2);
+            new Hex(1, 2), 0), workMemory1, workMemory2);
 
         playerSpecies.Organelles.AddFast(new OrganelleTemplate(mitochondrion,
             new Hex(-1, 2), 0), workMemory1, workMemory2);
 
         playerSpecies.Organelles.AddFast(new OrganelleTemplate(mitochondrion,
-            new Hex(1, 1), 0), workMemory1, workMemory2);
+            new Hex(0, 1), 0), workMemory1, workMemory2);
 
         playerSpecies.Organelles.AddFast(new OrganelleTemplate(mitochondrion,
-            new Hex(0, 1), 0), workMemory1, workMemory2);
+            new Hex(1, 1), 0), workMemory1, workMemory2);
 
         var cytoplasm = simulationParameters.GetOrganelleType("cytoplasm");
 
@@ -477,6 +479,11 @@ public class GameProperties : IArchivable
 
         playerSpecies.Organelles.AddFast(new OrganelleTemplate(cytoplasm,
             new Hex(-1, 0), 0), workMemory1, workMemory2);
+
+        var melanosome = simulationParameters.GetOrganelleType("melanosome");
+
+        playerSpecies.Organelles.AddFast(new OrganelleTemplate(melanosome,
+            new Hex(-1, 3), 1), workMemory1, workMemory2);
 
         playerSpecies.OnEdited();
         return playerSpecies;

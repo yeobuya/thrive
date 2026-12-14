@@ -507,6 +507,19 @@ public class RunResults : IArchivable
         world.Map.DiscardGameplayPopulations();
     }
 
+    /// <summary>
+    ///   Gets the miche tree of a patch that auto-evo steps can change the leaf node occupants of
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     Only getting the tree is thread safe, using it isn't. So steps that change this tree must not run at the
+    ///     same time as other steps that use the same tree. Changes made to this tree are seen by all later steps.
+    ///     See the remarks on <see cref="IRunStep"/> for which steps change the trees.
+    ///   </para>
+    /// </remarks>
+    /// <param name="patch">The patch to get the tree for</param>
+    /// <returns>The miche tree</returns>
+    /// <exception cref="ArgumentException">If there's no tree for the patch</exception>
     public Miche GetModifiableMicheForPatch(Patch patch)
     {
         lock (micheByPatch)
@@ -518,6 +531,19 @@ public class RunResults : IArchivable
         }
     }
 
+    /// <summary>
+    ///   Gets the readonly copy of the miche tree of a patch. This is a copy of the tree as it was when it was
+    ///   generated, so this doesn't include changes made by later steps (for example, mutations).
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     This tree can only be used for dry run insertions, which makes it safe to use from multiple concurrently
+    ///     running steps, even while another step changes <see cref="GetModifiableMicheForPatch"/> tree.
+    ///   </para>
+    /// </remarks>
+    /// <param name="patch">The patch to get the tree for</param>
+    /// <returns>The readonly miche tree</returns>
+    /// <exception cref="ArgumentException">If there's no tree for the patch</exception>
     public Miche GetReadOnlyMicheForPatch(Patch patch)
     {
         lock (readonlyMicheByPatch)
@@ -943,7 +969,7 @@ public class RunResults : IArchivable
 
         foreach (var entry in
                  results.Values.OrderByDescending(s => s.Species.PlayerSpecies)
-                     .ThenBy(s => s.Species.FormattedName))
+                     .ThenBy(s => s.Species.FormattedName, StringComparer.CurrentCulture))
         {
             builder.Append(playerReadable ? entry.Species.FormattedNameBbCode : entry.Species.FormattedIdentifier);
             builder.Append(":\n");
@@ -1215,7 +1241,7 @@ public class RunResults : IArchivable
 
         foreach (var entry in
                  results.Values.OrderByDescending(s => s.Species.PlayerSpecies)
-                     .ThenBy(s => s.Species.FormattedName))
+                     .ThenBy(s => s.Species.FormattedName, StringComparer.CurrentCulture))
         {
             if (!IsRelevantForResults(forPatch, entry))
                 continue;
@@ -1274,7 +1300,7 @@ public class RunResults : IArchivable
 
         foreach (var entry in
                  results.Values.OrderByDescending(s => s.Species.PlayerSpecies)
-                     .ThenBy(s => s.Species.FormattedName))
+                     .ThenBy(s => s.Species.FormattedName, StringComparer.CurrentCulture))
         {
             // If the global populations are shown by the above loop, then this should skip the reverse of
             // IsRelevantForResults

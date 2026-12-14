@@ -712,7 +712,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             "MicrobeStage", biome.ActiveMusicContexts);
     }
 
-    [RunOnKeyDown("g_pause")]
+    [RunOnKeyDown("g_pause", RunWhilePaused = true)]
     public void PauseKeyPressed()
     {
         // Check nothing else has keyboard focus and pause the game
@@ -856,7 +856,8 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
                 return cached;
 
             var tolerances =
-                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, CurrentBiome);
+                MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpecies, CurrentBiome,
+                    WorldSettings);
 
             cached = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(tolerances);
 
@@ -1304,12 +1305,15 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
             var resolvedTolerances = MicrobeEnvironmentalToleranceCalculations.ResolveToleranceValues(
                 MicrobeEnvironmentalToleranceCalculations.CalculateTolerances(multicellularSpeciesType.Species,
-                    CurrentBiome));
+                    CurrentBiome, WorldSettings));
 
             // Allow updating the first cell type to reproduce (reproduction order changed)
             multicellularSpeciesType.MulticellularCellType = multicellularSpeciesType.Species.FirstCellTypeToSpawn();
 
             float adjacencyBonus = 1.0f;
+
+            // Spores are exempt from the organism size penalty
+            float sizePenalty = 1.0f;
 
             ref var growth = ref Player.Get<MulticellularGrowth>();
 
@@ -1324,6 +1328,8 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             else
             {
                 growth.IsASpore = false;
+
+                sizePenalty = multicellularSpeciesType.Species.GetSizePenaltyMultiplier(WorldSettings);
 
                 if (multicellularSpeciesType.Species.ReproductionMethod is MulticellularReproductionMethod.Budding
                     or MulticellularReproductionMethod.MassBudding)
@@ -1345,7 +1351,7 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
             }
 
             var totalSpecializationBonus = multicellularSpeciesType.MulticellularCellType.CellTypeSpecializationBonus *
-                adjacencyBonus;
+                adjacencyBonus * sizePenalty;
 
             environmentalEffects.ApplyEffects(resolvedTolerances, totalSpecializationBonus, ref bioProcesses);
 
@@ -2081,6 +2087,19 @@ public sealed partial class MicrobeStage : CreatureStageBase<Entity, MicrobeWorl
 
         context.PrintErr("No active stage that can move to the editor");
         return false;
+    }
+
+    [Command("clearclouds", true, "Clears all compound clouds in the microbe stage.")]
+    private static bool ClearCloudsCommand(CommandContext context)
+    {
+        if (SceneManager.Instance.GetTree().CurrentScene is not MicrobeStage stage)
+        {
+            context.PrintErr("No active microbe stage");
+            return false;
+        }
+
+        stage.Clouds.EmptyAllClouds();
+        return true;
     }
 
     private static float CalculateMulticellularTerrainCollisionRadius(MulticellularSpecies multicellularSpecies)

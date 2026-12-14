@@ -11,6 +11,19 @@ using static CommonMutationFunctions;
 ///   Uses miches to create a mutation for an existing species. Also creates new species from existing ones as
 ///   mutations.
 /// </summary>
+/// <remarks>
+///   <para>
+///     This changes the modifiable miche tree of the patch by inserting the mutated species into it (rejected
+///     mutations are replaced with the previous occupants at the end). This means that no other step that uses
+///     the modifiable miche tree of the same patch may run at the same time as this, and there must only be one
+///     instance of this step per patch in a run. All later steps see the tree with the mutations in it.
+///     This can run concurrently with instances of this step for other patches and with
+///     <see cref="MigrateSpecies"/>, as that uses the readonly miche trees.
+///   </para>
+///   <para>
+///     This keeps state between the sub steps, so an instance of this can't be reused after it has completed.
+///   </para>
+/// </remarks>
 public class ModifyExistingSpecies : IRunStep
 {
     // TODO: Possibly make this a performance setting?
@@ -219,6 +232,11 @@ public class ModifyExistingSpecies : IRunStep
                     // All candidates entering the result tree need valid initial compounds, even if their
                     // population will be too low to pass FinalApply and call OnEdited.
                     mutation.MutatedSpecies.UpdateInitialCompounds();
+
+#if DEBUG
+                    if (mutation.MutatedSpecies.InitialCompounds.Count < 1)
+                        throw new InvalidOperationException("Mutated species must have at least one initial compound.");
+#endif
 
                     // WARNING: this modifies the miche tree meaning that no other step may be running at the same time
                     // that uses the miche tree for the same patch. And no further auto-evo steps after this can use
@@ -522,7 +540,7 @@ public class ModifyExistingSpecies : IRunStep
                         // TODO: this seems like the longest part, so splitting this into multiple steps (maybe bundling
                         // up mutation strategies) would be good to have the auto-evo steps flow more smoothly
                         mutated = mutationStrategy.MutationsOf(speciesTuple.Species, speciesTuple.MP, lawk, random,
-                            patch.Biome);
+                            patch.Biome, cache);
                     }
 
                     if (mutated != null)

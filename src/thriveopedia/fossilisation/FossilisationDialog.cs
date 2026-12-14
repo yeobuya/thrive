@@ -18,6 +18,9 @@ public partial class FossilisationDialog : CustomWindow
     private Button fossiliseButton = null!;
 
     [Export]
+    private Button cancelButton = null!;
+
+    [Export]
     private CustomConfirmationDialog overwriteNameConfirmationDialog = null!;
 
     [Export]
@@ -61,6 +64,8 @@ public partial class FossilisationDialog : CustomWindow
         base._Ready();
 
         speciesPreview = speciesDetailsPanel.SpeciesPreview;
+
+        GUICommon.ApplyPlatformButtonOrder(cancelButton, fossiliseButton);
     }
 
     public override void _Process(double delta)
@@ -169,6 +174,13 @@ public partial class FossilisationDialog : CustomWindow
     /// </summary>
     private void FossiliseSpecies()
     {
+        if (speciesPreview.PreviewFailed)
+        {
+            saveQueued = false;
+            fossilisationFailedDialog.PopupCenteredShrink();
+            return;
+        }
+
         // We can't save before the species image is generated
         var previewImage = speciesPreview.GetFinishedImageIfReady();
 

@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-30 15:45+0200\n"
-"PO-Revision-Date: 2026-04-20 23:52+0000\n"
-"Last-Translator: LordZemiakus <kubo.van@gmail.com>\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-12-04 14:52+0000\n"
+"Last-Translator: Mr.Pukilar <doskodler@gmail.com>\n"
 "Language-Team: Slovak <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/sk/>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
@@ -49,13 +49,11 @@ msgstr "Abysopelagiál"
 msgid "ACCEPT"
 msgstr "Prijať"
 
-#, fuzzy
 msgid "ACHIEVEMENTS"
-msgstr "Základný pohyb"
+msgstr "Úspechy"
 
-#, fuzzy
 msgid "ACHIEVEMENTS_LOAD_FAILED"
-msgstr "Základný pohyb"
+msgstr "Dáta Úspechov Sa Zlyhalo Načítať"
 
 #, fuzzy
 msgid "ACHIEVEMENTS_LOAD_FAILED_DESCRIPTION"
@@ -382,6 +380,14 @@ msgstr "(náklady na organely, membrány a ďalšie predmety v editore)"
 
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Automatické ukladanie počas hry"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "Normálny"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "(rýchlosť, akou druhy AI mutujú)"
 
 msgid "AUTO_EVO"
 msgstr "Automatická evolúcia"
@@ -719,6 +725,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr ""
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Nie je možné načítať informácie o móde pre {0}"
 
@@ -748,6 +757,9 @@ msgstr "veľmi málo"
 
 msgid "CAUTIOUS"
 msgstr "Opatrný"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr ""
 
 msgid "CELL"
 msgstr "Bunka"
@@ -803,12 +815,23 @@ msgstr ""
 msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr ""
 
+msgid "CELL_IS_CAVITY"
+msgstr ""
+
+#, fuzzy
+msgid "CELL_IS_CAVITY_TOOLTIP"
+msgstr "Hodnota, ktorá sa používa pri generovaní sveta (musí kladné byť číslo)"
+
 #, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr "Hodnota, ktorá sa používa pri generovaní sveta (musí kladné byť číslo)"
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
+
+#, fuzzy
+msgid "CELL_SIZE"
+msgstr "Bunky"
 
 #, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
@@ -835,6 +858,9 @@ msgstr "Názov typu bunky"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Poznámky k zmene sú príliš dlhé"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 #, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -1042,6 +1068,14 @@ msgstr "Rotácia:"
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "(rýchlosť, akou druhy AI mutujú)"
 
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Rotácia:"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Rotácia:"
+
 msgid "COLOUR"
 msgstr "Farba"
 
@@ -1204,6 +1238,22 @@ msgstr "Zobraziť / skryť prostredie a zlúčeniny"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Oblaky zlúčenín"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Oblaky zlúčenín"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -1855,6 +1905,10 @@ msgid "DIFFICULTY"
 msgstr "Obtiažnosť"
 
 #, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr "Nastavenie obtiažnosti"
+
+#, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr "Nastavenie obtiažnosti"
 
@@ -2035,6 +2089,7 @@ msgstr ""
 msgid "EASTEREGG_MESSAGE_13"
 msgstr ""
 
+#, fuzzy
 msgid "EASTEREGG_MESSAGE_14"
 msgstr "Tip: Čím viac bičíkov, tým väčšia rýchlosť, ale aj menej ATP"
 
@@ -2137,6 +2192,10 @@ msgid "EDITOR_TUTORIAL_MULTICELLULAR_BODY_PLAN_LAYOUT"
 msgstr "Záporná bilancia ATP"
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr "Záporná bilancia ATP"
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr "Záporná bilancia ATP"
 
@@ -2154,6 +2213,10 @@ msgstr "Záporná bilancia ATP"
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr "Záporná bilancia ATP"
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr "Záporná bilancia ATP"
 
 #, fuzzy
@@ -2604,6 +2667,9 @@ msgstr "Ohnivý toxín"
 #, fuzzy
 msgid "FIRE_TOXIN_TOOLTIP"
 msgstr "Niektoré možnosti môžu byť vypnuté, ak je realistický režim zapnutý"
+
+msgid "FIRST_CELL_CANNOT_BE_CAVITY"
+msgstr ""
 
 msgid "FLAGELLUM"
 msgstr "Bičík"
@@ -4360,6 +4426,10 @@ msgstr "Fáza Mikróbov"
 msgid "MICROBE_STAGE_BECOME_MULTICELLULAR_TEXT"
 msgstr "Stať sa viacbunkovým ({0}/{1})"
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr "Stať sa viacbunkovým ({0}/{1})"
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4448,6 +4518,14 @@ msgstr "Minimálne množstvo na detekciu:"
 msgid "MINIMUM_VERSION"
 msgstr "Minimum:"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "populácia:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "populácia:"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "Nie je povolené zobraziť menej ako {0} dátových súborov!"
 
@@ -4528,6 +4606,9 @@ msgstr "Vytvorenie modu zlyhalo"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4535,6 +4616,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4546,6 +4630,15 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr "Autor módu:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_CREATION_FAILED"
 msgstr "Vytvorenie modu zlyhalo"
@@ -4553,9 +4646,18 @@ msgstr "Vytvorenie modu zlyhalo"
 msgid "MOD_DESCRIPTION"
 msgstr "Popis módu:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Dlhý popis módu:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr ""
@@ -4569,15 +4671,30 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr "Súbor s ikonou:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_INFO_URL"
 msgstr "Mod Info URL:"
 
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
+
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interný názov (priečinku):"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licencia módu:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Chyba načítania režimu"
@@ -4597,18 +4714,33 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximálna podporovaná verzia Thrive:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimálna požadovaná verzia Thrive:"
 
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_NAME"
 msgstr "Názov módu:"
+
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck Súbor:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Odporúčaná verzia Thrive:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_TO_UPLOAD"
@@ -4620,6 +4752,9 @@ msgstr "Nahrávač módov"
 
 msgid "MOD_VERSION"
 msgstr "Verzia modu:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -4994,6 +5129,9 @@ msgstr "November"
 msgid "NO_AI"
 msgstr "Žiadne AI"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Žiadne údaje na zobrazenie"
 
@@ -5210,6 +5348,10 @@ msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr "Môže sa použiť na bodnutie iných buniek alebo na obranu proti ich toxínom."
 
 #, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Môže sa použiť na bodnutie iných buniek alebo na obranu proti ich toxínom."
+
+#, fuzzy
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Mnohobunkový"
 
@@ -5262,6 +5404,10 @@ msgstr "Organely"
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(začni s oblakom glukózy v blízkosti každou generáciou)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Hodnota, ktorá sa používa pri generovaní sveta (musí kladné byť číslo)"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Štatistika organizmu"
@@ -5712,6 +5858,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "Bunkové procesy"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "Bunkové procesy"
 
 #, fuzzy
@@ -6209,6 +6359,14 @@ msgstr "Bunková signalizácia"
 msgid "SCALING_ON_INVERSE"
 msgstr ""
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Spraviť snímku obrazovky"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Uloženie zlyhalo"
+
 msgid "SCREEN_EFFECT"
 msgstr ""
 
@@ -6356,6 +6514,33 @@ msgstr "(rýchlosť, akou druhy AI mutujú)"
 msgid "SFX_VOLUME"
 msgstr "Hlasitosť SFX"
 
+msgid "SHADOW_FILTERING"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Uplynulý čas: {0:#,#} rokov"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Uplynulý čas: {0:#,#} rokov"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Automatické ({0}x{1})"
+
 msgid "SHIFT"
 msgstr "Shift"
 
@@ -6478,6 +6663,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Veľkosť:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Násobiteľ nákladov na mutáciu"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(náklady na organely, membrány a ďalšie predmety v editore)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Veľkosť:"
 
 msgid "SLIDESHOW"
@@ -7301,6 +7498,10 @@ msgstr "Zobraziť / skryť prostredie a zlúčeniny"
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr ""
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr "{0} (x{1})"
+
 msgid "TOOLS"
 msgstr "Nástroje"
 
@@ -7501,6 +7702,10 @@ msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
 msgstr ""
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr "Záporná bilancia ATP"
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

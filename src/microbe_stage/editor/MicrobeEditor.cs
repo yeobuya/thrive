@@ -209,6 +209,9 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
 
         if (result)
         {
+            // Let prediction cancellation overlap the fade, retaining the synchronous wait before applying edits.
+            cellEditorTab.BeginAutoEvoPredictionShutdown();
+
             // Remember if advanced cell editor tabs have been seen for tutorial purposes
             if (cellEditorTab.AreAdvancedTabsVisible())
                 CurrentGame.SetBool(ADVANCED_TABS_SHOWN_BEFORE, true);
@@ -276,6 +279,23 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
 
         MicrobeEnvironmentalToleranceCalculations.ApplyOrganelleEffectsOnTolerances(EditedCellOrganelles,
             totalSpecializationBonus, ref modifiedTolerances);
+    }
+
+    public bool TryCalculateOrganismHexCountWithEditedCell(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        out int totalHexCount)
+    {
+        // The organism size penalty is only for multicellular
+        totalHexCount = 0;
+        return false;
+    }
+
+    public bool TryCalculateOrganismSupplyLimits(IReadOnlyList<OrganelleTemplate> editedOrganelles,
+        in ResolvedMicrobeTolerances tolerances, bool moving, IBiomeConditions biome, EditorSupplyLimits target,
+        out int editedCellGroup)
+    {
+        // A single cell has no other cells to share compounds with
+        editedCellGroup = 0;
+        return false;
     }
 
     protected override void ResolveDerivedTypeNodeReferences()
@@ -373,6 +393,12 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
         yield return reportTab;
         yield return patchMapTab;
         yield return cellEditorTab;
+    }
+
+    protected override void OnEditorExitTransitionFinished()
+    {
+        cellEditorTab.StopAutoEvoPrediction();
+        base.OnEditorExitTransitionFinished();
     }
 
     protected override void OnEditorReady()
@@ -655,9 +681,12 @@ public partial class MicrobeEditor : EditorBase<EditorAction, MicrobeStage>, IEd
             MicrobeInternalCalculations.CalculateSpecializationBonus(editedSpecies.ModifiableOrganelles.Organelles,
                 tempMemory1);
 
+        var supplyLimits = SelfSupplySolver.CalculateForCell(editedSpecies.ModifiableOrganelles.Organelles,
+            tolerances.ProcessSpeedModifier * specialization, CurrentPatch.Biome, CompoundAmountType.Maximum);
+
         ProcessSystem.ComputeEnergyBalanceSimple(editedSpecies.ModifiableOrganelles.Organelles,
             CurrentPatch.Biome, in tolerances, specialization, editedSpecies.MembraneType, Vector3.Zero, false, true,
-            CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, null, energyBalance);
+            CurrentGame.GameWorld.WorldSettings, CompoundAmountType.Maximum, supplyLimits, null, energyBalance);
 
         return new MicrobeUnlocksData(editedSpecies, energyBalance);
     }

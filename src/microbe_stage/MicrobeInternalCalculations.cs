@@ -1,12 +1,17 @@
 ﻿using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Linq;
 using Components;
 using Godot;
 using Systems;
+using BitOperations = System.Numerics.BitOperations;
 
 public static class MicrobeInternalCalculations
 {
+    private const float MEMBRANE_MARGIN_DISC_AREA =
+        MathF.PI * Constants.MEMBRANE_ROOM_FOR_ORGANELLES * Constants.MEMBRANE_ROOM_FOR_ORGANELLES;
+
     public static Vector3 MaximumSpeedDirection(IReadOnlyList<OrganelleTemplate> organelles)
     {
         Vector3 maximumMovementDirection = Vector3.Zero;
@@ -73,13 +78,8 @@ public static class MicrobeInternalCalculations
 
     public static Vector3 GetOrganelleDirection(IReadOnlyOrganelleTemplate organelle)
     {
-        Vector3 middle = Hex.AxialToCartesian(new Hex(0, 0));
-        var delta = middle - Hex.AxialToCartesian(organelle.Position);
-
-        if (delta == Vector3.Zero)
-            delta = CellPropertiesHelpers.DefaultVisualPos;
-
-        return delta.Normalized();
+        return CellPropertiesHelpers.CalculateExternalOrganelleDirectionToMiddle(organelle.Position,
+            organelle.Orientation).Normalized();
     }
 
     public static Vector3 CalculateCenterOfMass<T>(IReadOnlyList<T> organelles, Hex positionOffset = default)
@@ -292,11 +292,11 @@ public static class MicrobeInternalCalculations
     /// <param name="isBacteria">True if this cell does not have a nucleus</param>
     /// <param name="totalSpecializationBonus">
     ///   Total bonus that organelles should get to their functioning. This includes the cell specialization bonus,
-    ///   but potentially also cell adjacency bonuses.
+    ///   but potentially also cell adjacency and axon bonuses.
     /// </param>
     /// <param name="useEstimate">
-    ///   If true, uses a mass estimate algorithm instead of generating shapeMasses. This is generally for auto-evo,
-    ///   since in that context generating a shapeMass takes too long.
+    ///   Getting the exact mass requires a membrane outline and a collision shape. Building these for every
+    ///   Auto-Evo candidate takes too long. Set this to true to estimate mass from the organelle layout and densities.
     /// </param>
     /// <returns>
     ///   A single speed value taking into account both thrust and drag.
@@ -304,105 +304,12 @@ public static class MicrobeInternalCalculations
     public static float CalculateSpeed(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membraneType,
         float membraneRigidity, bool isBacteria, float totalSpecializationBonus, bool useEstimate = false)
     {
-        float shapeMass = 0;
-
-        // This is pretty expensive as we need to generate the membrane shape and *then* the collision shape to figure
-        // out the mass. We rely on the caches working extra hard here to ensure reasonable performance.
-        // This is why Auto-Evo just estimates the value of the output instead
-        if (!useEstimate)
-        {
-            shapeMass = CalculateShapeMass(organelles, membraneType, isBacteria);
-        }
-
-        float organelleMovementForce = 0;
-
-        // For each direction we calculate the organelles contribution to the movement force
-        float forwardsDirectionMovementForce = 0;
-        float backwardsDirectionMovementForce = 0;
-        float leftwardDirectionMovementForce = 0;
-        float rightwardDirectionMovementForce = 0;
-
-        // Force factor for each direction
-        float forwardDirectionFactor;
-        float backwardDirectionFactor;
-        float rightDirectionFactor;
-        float leftDirectionFactor;
-
-        float massEstimate = 0;
-
-        // TODO: balance the calculation in regards to the new flagella force and the base movement force
-
-        int totalHexes = 0;
-        int organelleCount = organelles.Count;
-
-        for (int i = 0; i < organelleCount; ++i)
-        {
-            var organelle = organelles[i];
-            totalHexes += organelle.Definition.HexCount;
-
-            if (organelle.Definition.HasMovementComponent)
-            {
-                Vector3 organelleDirection = GetOrganelleDirection(organelle);
-
-                // We decompose the vector of the organelle orientation in 2 vectors, forward and right
-                // To get the backward and left is easy because they are the opposite of those former 2
-                forwardDirectionFactor = organelleDirection.Dot(Vector3.Forward);
-                backwardDirectionFactor = -forwardDirectionFactor;
-                rightDirectionFactor = organelleDirection.Dot(Vector3.Right);
-                leftDirectionFactor = -rightDirectionFactor;
-
-                float movementConstant =
-                    Constants.FLAGELLA_BASE_FORCE * organelle.Definition.Components.Movement!.Momentum;
-
-                movementConstant += organelle.Upgrades?.CustomUpgradeData is FlagellumUpgrades configuration ?
-                    Constants.FLAGELLA_MAX_UPGRADE_FORCE
-                    * configuration.LengthFraction :
-                    0;
-
-                if (!isBacteria)
-                    movementConstant *= Constants.EUKARYOTIC_MOVEMENT_FORCE_MULTIPLIER;
-
-                // We get the movement force for every direction as well
-                forwardsDirectionMovementForce += MovementForce(movementConstant, forwardDirectionFactor);
-                backwardsDirectionMovementForce += MovementForce(movementConstant, backwardDirectionFactor);
-                rightwardDirectionMovementForce += MovementForce(movementConstant, rightDirectionFactor);
-                leftwardDirectionMovementForce += MovementForce(movementConstant, leftDirectionFactor);
-            }
-
-            massEstimate += organelle.Definition.Density * organelle.Definition.HexCount;
-        }
-
-        // If this estimate could be made more accurate without additional computation that would be great
-        // but it is close enough for now
-        massEstimate *= Constants.MASS_ESTIMATE_MULTIPLIER;
-
-        var maximumMovementDirection = MaximumSpeedDirection(organelles);
-
-        // Maximum-force direction is not normalized so we need to normalize it here
-        maximumMovementDirection = maximumMovementDirection.Normalized();
-
-        // Calculate the maximum total force-factors in the maximum-force direction
-        forwardDirectionFactor = maximumMovementDirection.Dot(Vector3.Forward);
-        backwardDirectionFactor = -forwardDirectionFactor;
-        rightDirectionFactor = maximumMovementDirection.Dot(Vector3.Right);
-        leftDirectionFactor = -rightDirectionFactor;
-
-        // Add each movement force to the total movement force in the maximum-force direction.
-        organelleMovementForce += MovementForce(forwardsDirectionMovementForce, forwardDirectionFactor);
-        organelleMovementForce += MovementForce(backwardsDirectionMovementForce, backwardDirectionFactor);
-        organelleMovementForce += MovementForce(rightwardDirectionMovementForce, rightDirectionFactor);
-        organelleMovementForce += MovementForce(leftwardDirectionMovementForce, leftDirectionFactor);
-
-        float baseMovementForce = CalculateBaseMovement(membraneType, membraneRigidity, totalHexes, isBacteria);
-
-        var finalMass = useEstimate ? massEstimate : shapeMass;
-
-        // Apply cell specialization bonus
-        organelleMovementForce *= totalSpecializationBonus;
-
-        float finalSpeed = (baseMovementForce + organelleMovementForce) / finalMass;
-
-        return finalSpeed;
+        var force = CalculateMovementForce(organelles, membraneType, membraneRigidity, isBacteria,
+            totalSpecializationBonus, out int hexCount);
+        var mass = useEstimate ?
+            EstimateShapeMass(organelles, hexCount, isBacteria) :
+            CalculateShapeMass(organelles, membraneType, isBacteria);
+        return force / mass;
     }
 
     public static float CalculateShapeMass(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membraneType,
@@ -458,7 +365,7 @@ public static class MicrobeInternalCalculations
     /// <param name="organelles">The organelles the cell has with their positions for the calculations</param>
     /// <param name="totalOrganelleBonus">
     ///   Total bonus that organelles should get to their functioning. This includes the cell specialization bonus,
-    ///   but potentially also cell adjacency bonuses.
+    ///   but potentially also cell adjacency and axon bonuses.
     /// </param>
     /// <param name="baseRotationMultiplier">Bonus to base rotation (not organelles) right now just actomyosin</param>
     /// <returns>
@@ -512,20 +419,13 @@ public static class MicrobeInternalCalculations
 
     public static float CalculateAverageDensity(IEnumerable<IPositionedOrganelle> organelles)
     {
-        float totalVolume = Constants.BASE_CELL_DENSITY_VOLUME;
-
-        float density = Constants.BASE_CELL_DENSITY * Constants.BASE_CELL_DENSITY_VOLUME;
-
+        var density = new CellDensityAccumulator();
         foreach (var organelle in organelles)
         {
-            var definition = organelle.Definition;
-            var volume = definition.HexCount * definition.RelativeDensityVolume;
-            totalVolume += volume;
-
-            density += definition.Density * volume;
+            density.Add(organelle.Definition);
         }
 
-        return density / totalVolume;
+        return density.AverageDensity;
     }
 
     public static float CalculateDigestionSpeed(int enzymeCount, float totalSpecializationBonus)
@@ -663,21 +563,24 @@ public static class MicrobeInternalCalculations
     {
         var energyBalance = new EnergyBalanceInfoSimple();
 
+        var (daySupply, nightDrainSupply) = CalculateDayAndNightDrainSupplyLimits(organelles,
+            environmentalTolerances.ProcessSpeedModifier * totalSpecializationBonus, biomeConditions);
+
         var maximumMovementDirection = MaximumSpeedDirection(organelles);
         ProcessSystem.ComputeEnergyBalanceSimple(organelles, biomeConditions, environmentalTolerances,
             totalSpecializationBonus, membraneType, maximumMovementDirection, moving, playerSpecies,
-            worldSettings, CompoundAmountType.Biome, null, energyBalance);
+            worldSettings, CompoundAmountType.Biome, daySupply, null, energyBalance);
 
         var compoundBalances = new Dictionary<Compound, CompoundBalance>();
 
         ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-            totalSpecializationBonus, CompoundAmountType.Biome, energyBalance, compoundBalances);
+            totalSpecializationBonus, CompoundAmountType.Biome, daySupply, energyBalance, compoundBalances);
 
         // TODO: is it fine to use energy balance calculated with the biome numbers here?
         var minimums = new Dictionary<Compound, CompoundBalance>();
 
         ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-            totalSpecializationBonus, CompoundAmountType.Minimum, energyBalance, minimums);
+            totalSpecializationBonus, CompoundAmountType.Minimum, nightDrainSupply, energyBalance, minimums);
 
         var cachedCapacities =
             GetTotalSpecificCapacity(organelles, totalSpecializationBonus, out var cachedCapacity);
@@ -729,7 +632,7 @@ public static class MicrobeInternalCalculations
 
         foreach (var organelle in organelles)
         {
-            foreach (var tweakedProcess in organelle.Definition.RunnableProcesses)
+            foreach (var tweakedProcess in ProcessSystem.GetOrganelleProcesses(organelle))
             {
                 usedProcessesCache.Add(tweakedProcess.Process);
             }
@@ -761,7 +664,7 @@ public static class MicrobeInternalCalculations
 
         foreach (var organelle in organelles)
         {
-            foreach (var tweakedProcess in organelle.Definition.RunnableProcesses)
+            foreach (var tweakedProcess in ProcessSystem.GetOrganelleProcesses(organelle))
             {
                 usedProcessesCache.Add(tweakedProcess.Process);
             }
@@ -792,31 +695,37 @@ public static class MicrobeInternalCalculations
         ResolvedMicrobeTolerances environmentalTolerances, WorldGenerationSettings worldSettings,
         ref Dictionary<Compound, CompoundBalance>? dayCompoundBalances)
     {
+        var (daySupply, nightDrainSupply) = CalculateDayAndNightDrainSupplyLimits(organelles,
+            environmentalTolerances.ProcessSpeedModifier * totalSpecializationBonus, biomeConditions);
+
         if (dayCompoundBalances == null)
         {
             var energyBalance = new EnergyBalanceInfoSimple();
 
             ProcessSystem.ComputeEnergyBalanceSimple(organelles, biomeConditions, environmentalTolerances,
                 totalSpecializationBonus, membraneType, Vector3.Forward, moving, playerSpecies, worldSettings,
-                CompoundAmountType.Biome, null, energyBalance);
+                CompoundAmountType.Biome, daySupply, null, energyBalance);
 
             dayCompoundBalances = new Dictionary<Compound, CompoundBalance>();
 
             ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-                totalSpecializationBonus, CompoundAmountType.Biome, energyBalance, dayCompoundBalances);
+                totalSpecializationBonus, CompoundAmountType.Biome, daySupply, energyBalance, dayCompoundBalances);
         }
 
+        // The night calculations assume compounds made during the day are stored. Otherwise, processes using them
+        // would be calculated to stop during the night and stored compounds would seem to not get used at all.
         var energyBalanceAtMinimum = new EnergyBalanceInfoSimple();
 
         ProcessSystem.ComputeEnergyBalanceSimple(organelles, biomeConditions, environmentalTolerances,
             totalSpecializationBonus, membraneType, Vector3.Forward, moving, playerSpecies,
-            worldSettings, CompoundAmountType.Minimum, null,
+            worldSettings, CompoundAmountType.Minimum, nightDrainSupply, null,
             energyBalanceAtMinimum);
 
         var minimums = new Dictionary<Compound, CompoundBalance>();
 
         ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biomeConditions, environmentalTolerances,
-            totalSpecializationBonus, CompoundAmountType.Minimum, energyBalanceAtMinimum, minimums);
+            totalSpecializationBonus, CompoundAmountType.Minimum, nightDrainSupply, energyBalanceAtMinimum,
+            minimums);
 
         var cachedCapacities =
             GetTotalSpecificCapacity(organelles, totalSpecializationBonus, out var cachedCapacity);
@@ -860,6 +769,71 @@ public static class MicrobeInternalCalculations
         }
 
         return (enoughStorage, requiredCapacities);
+    }
+
+    /// <summary>
+    ///   Calculates the self-supply limits for a cell during the day and for draining stored compounds during the
+    ///   night. See <see cref="SelfSupplySolver.SolveDayAndNightDrain"/>.
+    /// </summary>
+    public static (SelfSupplyLimits Day, SelfSupplyLimits NightDrain) CalculateDayAndNightDrainSupplyLimits(
+        IReadOnlyList<OrganelleTemplate> organelles, float speedModifier, IBiomeConditions biomeConditions)
+    {
+        var day = new SelfSupplyLimits();
+        var nightDrain = new SelfSupplyLimits();
+
+        var solver = new SelfSupplySolver();
+        solver.Begin(biomeConditions);
+        solver.AddOrganelles(organelles, speedModifier, 0);
+        solver.SolveDayAndNightDrain(day, nightDrain);
+
+        return (day, nightDrain);
+    }
+
+    /// <summary>
+    ///   Calculates the editor self-supply limits for a single cell (that doesn't share compounds with other cells)
+    /// </summary>
+    /// <param name="organelles">Organelles of the cell</param>
+    /// <param name="membrane">Membrane of the cell</param>
+    /// <param name="totalSpecialization">Total specialization of the cell</param>
+    /// <param name="tolerances">Environmental tolerances of the cell</param>
+    /// <param name="moving">If true, movement costs are taken into account when calculating the ATP equilibrium</param>
+    /// <param name="playerSpecies">True when this is for the player's species</param>
+    /// <param name="biome">The environment</param>
+    /// <param name="worldSettings">World settings</param>
+    /// <param name="target">Where to put the results</param>
+    public static void CalculateCellSupplyLimits(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membrane,
+        float totalSpecialization, in ResolvedMicrobeTolerances tolerances, bool moving, bool playerSpecies,
+        IBiomeConditions biome, WorldGenerationSettings worldSettings, EditorSupplyLimits target)
+    {
+        var solver = target.BeginCalculation(biome);
+        solver.AddOrganelles(organelles, tolerances.ProcessSpeedModifier * totalSpecialization, 0);
+        target.SolveDay();
+
+        var dayBalances = new Dictionary<Compound, CompoundBalance>();
+        AddDayEquilibriumBalance(organelles, membrane, totalSpecialization, tolerances, moving, playerSpecies,
+            biome, worldSettings, target.Day.GetGroupLimits(0), dayBalances);
+
+        var capacities = GetTotalSpecificCapacity(organelles, totalSpecialization, out var nominalCapacity);
+
+        target.SolveCurrent(dayBalances, capacities, nominalCapacity, worldSettings);
+    }
+
+    /// <summary>
+    ///   Adds a cell's daytime compound balance at ATP equilibrium to <paramref name="result"/>. Used for
+    ///   calculating how much of self-made compounds a cell can store for the night.
+    /// </summary>
+    public static void AddDayEquilibriumBalance(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membrane,
+        float totalSpecialization, in ResolvedMicrobeTolerances tolerances, bool moving, bool playerSpecies,
+        IBiomeConditions biome, WorldGenerationSettings worldSettings, SelfSupplyLimits daySupplyLimits,
+        Dictionary<Compound, CompoundBalance> result)
+    {
+        var energyBalance = new EnergyBalanceInfoSimple();
+        ProcessSystem.ComputeEnergyBalanceSimple(organelles, biome, tolerances, totalSpecialization, membrane,
+            MaximumSpeedDirection(organelles), moving, playerSpecies, worldSettings, CompoundAmountType.Biome,
+            daySupplyLimits, null, energyBalance);
+
+        ProcessSystem.ComputeCompoundBalanceAtEquilibrium(organelles, biome, tolerances, totalSpecialization,
+            CompoundAmountType.Biome, daySupplyLimits, energyBalance, result);
     }
 
     /// <summary>
@@ -1134,6 +1108,305 @@ public static class MicrobeInternalCalculations
         return 1 + concentration * strength;
     }
 
+    /// <summary>
+    ///   Calculates a microbe species' base speed using its organelle layout and membrane properties.
+    /// </summary>
+    internal static float CalculateSpeed(MicrobeSpecies species, bool useEstimate)
+    {
+        return CalculateSpeed(species.Organelles.Organelles, species.MembraneType, species.MembraneRigidity,
+            species.IsBacteria, species.CellTypeSpecializationBonus, useEstimate);
+    }
+
+    /// <summary>
+    ///   Estimates the mass enclosed by the membrane. The same organelles can form a compact cell or a long, thin
+    ///   one. To account for their layout, trace the convex hull around the occupied hex centres, like stretching
+    ///   a rubber band around them. Expand it by the membrane margin to include the space beyond the outermost
+    ///   centres. With a collision shape one unit thick, its area times the volume-weighted average density gives
+    ///   the estimated mass.
+    /// </summary>
+    internal static float EstimateShapeMass(IReadOnlyList<OrganelleTemplate> organelles, int hexCount, bool isBacteria)
+    {
+        if (hexCount == 0)
+            return 0;
+
+        float area;
+        float averageDensity;
+        if (hexCount == 1)
+        {
+            var density = new CellDensityAccumulator();
+            density.Add(organelles[0].Definition);
+            averageDensity = density.AverageDensity;
+            area = MEMBRANE_MARGIN_DISC_AREA;
+        }
+        else if (hexCount <= 32)
+        {
+            // For 2 to 32 hexes, scanning the columns is faster than sorting every hex centre. Up to 32 connected
+            // hexes fit in 63 column slots centred on the first organelle, so one 64-bit mask covers the whole range.
+            area = CalculateMembraneAreaByColumns(organelles, hexCount, out averageDensity);
+        }
+        else
+        {
+            area = CalculateMembraneAreaBySorting(organelles, hexCount, out averageDensity);
+        }
+
+        // The collision shape has unit thickness. Only the horizontal dimensions scale for a bacterium.
+        if (isBacteria)
+            area *= Constants.BACTERIA_CELL_SCALE * Constants.BACTERIA_CELL_SCALE;
+
+        return area * averageDensity;
+    }
+
+    private static float CalculateMovementForce(IReadOnlyList<OrganelleTemplate> organelles, MembraneType membraneType,
+        float membraneRigidity, bool isBacteria, float totalSpecializationBonus, out int totalHexes)
+    {
+        float organelleThrust = 0;
+
+        // Accumulate the thrust available in each direction across all movement organelles.
+        float forwardThrust = 0;
+        float backwardThrust = 0;
+        float leftThrust = 0;
+        float rightThrust = 0;
+
+        // Force factor for each direction
+        float forwardProjection;
+        float backwardProjection;
+        float rightProjection;
+        float leftProjection;
+
+        // TODO: balance the calculation in regards to the new flagella force and the base movement force
+
+        totalHexes = 0;
+        int organelleCount = organelles.Count;
+
+        for (int i = 0; i < organelleCount; ++i)
+        {
+            var organelle = organelles[i];
+            totalHexes += organelle.Definition.HexCount;
+
+            if (!organelle.Definition.HasMovementComponent)
+                continue;
+
+            Vector3 organelleDirection = GetOrganelleDirection(organelle);
+
+            // An organelle's position determines the direction of its thrust.
+            forwardProjection = organelleDirection.Dot(Vector3.Forward);
+            backwardProjection = -forwardProjection;
+            rightProjection = organelleDirection.Dot(Vector3.Right);
+            leftProjection = -rightProjection;
+
+            float thrust =
+                Constants.FLAGELLA_BASE_FORCE * organelle.Definition.Components.Movement!.Momentum;
+
+            thrust += organelle.Upgrades?.CustomUpgradeData is FlagellumUpgrades configuration ?
+                Constants.FLAGELLA_MAX_UPGRADE_FORCE
+                * configuration.LengthFraction :
+                0;
+
+            if (!isBacteria)
+                thrust *= Constants.EUKARYOTIC_MOVEMENT_FORCE_MULTIPLIER;
+
+            forwardThrust += MovementForce(thrust, forwardProjection);
+            backwardThrust += MovementForce(thrust, backwardProjection);
+            rightThrust += MovementForce(thrust, rightProjection);
+            leftThrust += MovementForce(thrust, leftProjection);
+        }
+
+        var maximumMovementDirection = MaximumSpeedDirection(organelles);
+
+        // Maximum-force direction is not normalized so we need to normalize it here
+        maximumMovementDirection = maximumMovementDirection.Normalized();
+
+        forwardProjection = maximumMovementDirection.Dot(Vector3.Forward);
+        backwardProjection = -forwardProjection;
+        rightProjection = maximumMovementDirection.Dot(Vector3.Right);
+        leftProjection = -rightProjection;
+
+        // Project the accumulated thrust onto the cell's best movement direction.
+        organelleThrust += MovementForce(forwardThrust, forwardProjection);
+        organelleThrust += MovementForce(backwardThrust, backwardProjection);
+        organelleThrust += MovementForce(rightThrust, rightProjection);
+        organelleThrust += MovementForce(leftThrust, leftProjection);
+
+        float baseMovementForce = CalculateBaseMovement(membraneType, membraneRigidity, totalHexes, isBacteria);
+
+        // Specialization affects organelle thrust only.
+        organelleThrust *= totalSpecializationBonus;
+
+        return baseMovementForce + organelleThrust;
+    }
+
+    /// <summary>
+    ///   Traces the hull from the lowest and highest occupied hex in each column. Falls back to sorting if a
+    ///   hex lies outside the column range.
+    /// </summary>
+    private static float CalculateMembraneAreaByColumns(IReadOnlyList<OrganelleTemplate> organelles, int hexCount,
+        out float averageDensity)
+    {
+        var density = new CellDensityAccumulator();
+        int columnOffset = hexCount - 1 - organelles[0].Position.Q;
+        Span<(int MinR, int MaxR)> columns = stackalloc (int, int)[2 * hexCount - 1];
+        ulong occupiedColumns = 0;
+
+        for (int i = 0; i < organelles.Count; ++i)
+        {
+            var organelle = organelles[i];
+            var definition = organelle.Definition;
+            density.Add(definition);
+            if (definition.HexCount == 1 && definition.Hexes[0] == default)
+            {
+                if (!IncludeInColumn(columns, ref occupiedColumns, organelle.Position, columnOffset))
+                    return CalculateMembraneAreaBySorting(organelles, hexCount, out averageDensity);
+
+                continue;
+            }
+
+            var offsets = definition.GetRotatedHexes(organelle.Orientation);
+            for (int j = 0; j < offsets.Count; ++j)
+            {
+                if (!IncludeInColumn(columns, ref occupiedColumns, organelle.Position + offsets[j], columnOffset))
+                    return CalculateMembraneAreaBySorting(organelles, hexCount, out averageDensity);
+            }
+        }
+
+        // A column's interior points lie between its endpoints and cannot extend the convex hull.
+        Span<Hex> hull = stackalloc Hex[2 * BitOperations.PopCount(occupiedColumns)];
+        int used = 0;
+        ulong remaining = occupiedColumns;
+        while (remaining != 0)
+        {
+            int column = BitOperations.TrailingZeroCount(remaining);
+            AppendHullPoint(new Hex(column, columns[column].MinR), hull, ref used, 0);
+            remaining &= remaining - 1;
+        }
+
+        int upperStart = used;
+        remaining = occupiedColumns;
+        while (remaining != 0)
+        {
+            int column = BitOperations.Log2(remaining);
+            AppendHullPoint(new Hex(column, columns[column].MaxR), hull, ref used, upperStart);
+            remaining ^= 1UL << column;
+        }
+
+        averageDensity = density.AverageDensity;
+        return ExpandedHullArea(hull[..used]);
+    }
+
+    private static bool IncludeInColumn(Span<(int MinR, int MaxR)> columns, ref ulong occupiedColumns, Hex point,
+        int columnOffset)
+    {
+        int column = point.Q + columnOffset;
+        if ((uint)column >= (uint)columns.Length)
+            return false;
+
+        ulong bit = 1UL << column;
+        ref var bounds = ref columns[column];
+        if ((occupiedColumns & bit) == 0)
+        {
+            occupiedColumns |= bit;
+            bounds = (point.R, point.R);
+        }
+        else
+        {
+            bounds.MinR = Math.Min(bounds.MinR, point.R);
+            bounds.MaxR = Math.Max(bounds.MaxR, point.R);
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    ///   Sorts the occupied hex centres by column and then by row. Scanning them in both directions traces the
+    ///   lower and upper edges of the same convex hull without a limit on the column range.
+    /// </summary>
+    private static float CalculateMembraneAreaBySorting(IReadOnlyList<OrganelleTemplate> organelles, int hexCount,
+        out float averageDensity)
+    {
+        // The common small layouts fit on the stack. Both monotone chains together need at most 2 * hexCount slots.
+        int scratchLength = 3 * hexCount;
+        Hex[]? rented = hexCount > 64 ? ArrayPool<Hex>.Shared.Rent(scratchLength) : null;
+        Span<Hex> scratch = rented == null ? stackalloc Hex[scratchLength] : rented;
+        try
+        {
+            var points = scratch[..hexCount];
+            var density = new CellDensityAccumulator();
+            int next = 0;
+            for (int i = 0; i < organelles.Count; ++i)
+            {
+                var organelle = organelles[i];
+                var definition = organelle.Definition;
+                density.Add(definition);
+                var offsets = definition.GetRotatedHexes(organelle.Orientation);
+                for (int j = 0; j < offsets.Count; ++j)
+                    points[next++] = organelle.Position + offsets[j];
+            }
+
+            averageDensity = density.AverageDensity;
+            var hull = scratch.Slice(hexCount, 2 * hexCount);
+            int used = BuildHullBySorting(points, hull);
+            return ExpandedHullArea(hull[..used]);
+        }
+        finally
+        {
+            if (rented != null)
+                ArrayPool<Hex>.Shared.Return(rented);
+        }
+    }
+
+    private static int BuildHullBySorting(Span<Hex> points, Span<Hex> hull)
+    {
+        // Build the convex hull of the occupied hex centres in axial coordinates, sorted along the grid axes.
+        points.Sort(static (a, b) => a.Q == b.Q ? a.R.CompareTo(b.R) : a.Q.CompareTo(b.Q));
+        int used = 0;
+        for (int i = 0; i < points.Length; ++i)
+            AppendHullPoint(points[i], hull, ref used, 0);
+
+        int upperStart = used - 1;
+        for (int i = points.Length - 2; i >= 0; --i)
+            AppendHullPoint(points[i], hull, ref used, upperStart);
+
+        return used;
+    }
+
+    private static float ExpandedHullArea(ReadOnlySpan<Hex> hull)
+    {
+        // Close the polygon. For a straight line both directions contribute to its perimeter.
+        float perimeter = 0;
+        float twiceArea = 0;
+        var origin = hull[0];
+        var previous = hull[^1];
+        for (int i = 0; i < hull.Length; ++i)
+        {
+            var delta = hull[i] - previous;
+            float deltaQ = delta.Q;
+            float deltaR = delta.R;
+            perimeter += MathF.Sqrt(deltaQ * deltaQ + deltaQ * deltaR + deltaR * deltaR);
+            twiceArea += (previous.Q - origin.Q) * deltaR - (previous.R - origin.R) * deltaQ;
+            previous = hull[i];
+        }
+
+        // Expand the centre polygon by the membrane margin: a strip along every edge and a disc around the corners.
+        const float spacing = MathUtils.SQRT_3 * Constants.DEFAULT_HEX_SIZE;
+        float area = twiceArea * (0.25f * MathUtils.SQRT_3 * spacing * spacing);
+        return area + Constants.MEMBRANE_ROOM_FOR_ORGANELLES * spacing * perimeter + MEMBRANE_MARGIN_DISC_AREA;
+    }
+
+    private static void AppendHullPoint(Hex point, Span<Hex> hull, ref int used, int chainStart)
+    {
+        while (used - chainStart >= 2)
+        {
+            var previous = hull[used - 2];
+            var last = hull[used - 1] - previous;
+            var next = point - previous;
+            if ((long)last.Q * next.R > (long)last.R * next.Q)
+                break;
+
+            --used;
+        }
+
+        hull[used++] = point;
+    }
+
     private static float MovementForce(float movementForce, float directionFactor)
     {
         if (directionFactor < 0)
@@ -1203,5 +1476,29 @@ public static class MicrobeInternalCalculations
         }
 
         return maximumMovementDirection;
+    }
+
+    /// <summary>
+    ///   Accumulates the volume-weighted density of the base cell and its organelles.
+    /// </summary>
+    private record struct CellDensityAccumulator
+    {
+        private float totalVolume;
+        private float weightedDensity;
+
+        public CellDensityAccumulator()
+        {
+            totalVolume = Constants.BASE_CELL_DENSITY_VOLUME;
+            weightedDensity = Constants.BASE_CELL_DENSITY * totalVolume;
+        }
+
+        public readonly float AverageDensity => weightedDensity / totalVolume;
+
+        public void Add(OrganelleDefinition definition)
+        {
+            var volume = definition.HexCount * definition.RelativeDensityVolume;
+            totalVolume += volume;
+            weightedDensity += definition.Density * volume;
+        }
     }
 }

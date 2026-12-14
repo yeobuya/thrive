@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-30 15:45+0200\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
 "PO-Revision-Date: 2026-04-22 18:35+0000\n"
 "Last-Translator: bionick7 <nickfelten@yahoo.com>\n"
 "Language-Team: Luxembourgish <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/lb/>\n"
@@ -422,6 +422,14 @@ msgstr "Dëse Panneau weist d'Chifferen di vun den Auto-Évo Viraussoe genotzt g
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Automatescht speichern während dem Spill"
 
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "(Geschwindegkeet mat der dei kënschtlech Intelligenz hier Arten mutéieren)"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "(Geschwindegkeet mat der dei kënschtlech Intelligenz hier Arten mutéieren)"
+
 msgid "AUTO_EVO"
 msgstr "Auto-Evo"
 
@@ -743,6 +751,9 @@ msgstr "Kann Gehierleeschtung net verklengeren fir Stufen zréckzegoen"
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kann Späicherdatei net schreiwen"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kann d'Informatioun fir den \"{0}\" mod let lueden"
 
@@ -772,6 +783,9 @@ msgstr "ganz wéineg"
 
 msgid "CAUTIOUS"
 msgstr "Virsiichteg"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr ""
 
 msgid "CELL"
 msgstr "Zell"
@@ -827,12 +841,23 @@ msgstr ""
 msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr ""
 
+msgid "CELL_IS_CAVITY"
+msgstr ""
+
+#, fuzzy
+msgid "CELL_IS_CAVITY_TOOLTIP"
+msgstr "Geschwindegkeet vun der Zell"
+
 #, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr "Geschwindegkeet vun der Zell"
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
+
+#, fuzzy
+msgid "CELL_SIZE"
+msgstr "Zellen"
 
 #, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
@@ -859,6 +884,9 @@ msgstr "D'Dateien({0}) gëtt et schonn. Iwwerschreiwen?"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Ännerungs noten sinn ze laang"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
 msgstr ""
@@ -1060,6 +1088,14 @@ msgstr "Diviseur Wolleken Opléisung:"
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "(Geschwindegkeet mat der dei kënschtlech Intelligenz hier Arten mutéieren)"
 
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Diviseur Wolleken Opléisung:"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Diviseur Wolleken Opléisung:"
+
 msgid "COLOUR"
 msgstr "Faarf"
 
@@ -1220,6 +1256,22 @@ msgstr "Stoff-Niveauen"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Stoff Wolleken"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Stoff Wolleken"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -1824,6 +1876,9 @@ msgstr ""
 msgid "DIFFICULTY"
 msgstr ""
 
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr ""
+
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr ""
 
@@ -2090,6 +2145,10 @@ msgid "EDITOR_TUTORIAL_MULTICELLULAR_BODY_PLAN_LAYOUT"
 msgstr "3D Editor"
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr "3D Editor"
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr "3D Editor"
 
@@ -2107,6 +2166,10 @@ msgstr "3D Editor"
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr "3D Editor"
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr "3D Editor"
 
 #, fuzzy
@@ -2495,6 +2558,9 @@ msgid "FIRE_TOXIN"
 msgstr "Gëftstoff schéissen"
 
 msgid "FIRE_TOXIN_TOOLTIP"
+msgstr ""
+
+msgid "FIRST_CELL_CANNOT_BE_CAVITY"
 msgstr ""
 
 #, fuzzy
@@ -4270,6 +4336,10 @@ msgstr ""
 msgid "MICROBE_STAGE_BECOME_MULTICELLULAR_TEXT"
 msgstr ""
 
+#, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr "Deng Zell benotzt [thrive:compound type=\"atp\"][/thrive:compound] als Energie Source, wann et eidelgeet steifs de."
+
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 
@@ -4352,6 +4422,14 @@ msgstr ""
 msgid "MINIMUM_VERSION"
 msgstr ""
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "Osmoregulatiouns Käschten"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "Osmoregulatiouns Käschten"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr ""
 
@@ -4428,6 +4506,9 @@ msgstr ""
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4435,6 +4516,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4446,13 +4530,31 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr ""
 
 msgid "MOD_DESCRIPTION"
 msgstr ""
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
+msgstr ""
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
 msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4467,13 +4569,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4494,16 +4611,31 @@ msgstr ""
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_NAME"
 msgstr ""
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr ""
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4513,6 +4645,9 @@ msgid "MOD_UPLOADER"
 msgstr ""
 
 msgid "MOD_VERSION"
+msgstr ""
+
+msgid "MOD_VERSION_TOOLTIP"
 msgstr ""
 
 msgid "MONITOR_AUTO"
@@ -4867,6 +5002,9 @@ msgstr ""
 msgid "NO_AI"
 msgstr ""
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr ""
 
@@ -5062,6 +5200,10 @@ msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr ""
 
 #, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Erhéicht d'Dréigeschwindegkeet vu gréisseren Zellen."
+
+#, fuzzy
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Macroscopech ginn ({0}/{1})"
 
@@ -5106,6 +5248,12 @@ msgstr ""
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr ""
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr ""
+"Di hei Sektioun weist di total Balance (Produktioun - Verbrauch) fier all Stoff.\n"
+"Vier zum Beispill eng Planzenzell ze maachen muss d'Glucose Balance wäit positiv sinn."
 
 msgid "ORGANISM_STATISTICS"
 msgstr ""
@@ -5539,6 +5687,14 @@ msgstr ""
 
 msgid "PROCESS_INACTIVE"
 msgstr ""
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr ""
+"Aggressiv Mikrobe wäerte Beuten iwwer gréisser Distanze joen\n"
+"an se si méi warscheinlech Ugräifer ze bekämpfen, wann se ugegraff ginn.\n"
+"Friddlech Mikrobe wäerten net iwwert gréisser Distanzen engagéieren \n"
+"se si manner warscheinlech Gëftstoffer géint Ugräifer ze notzen."
 
 #, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
@@ -6009,6 +6165,14 @@ msgstr ""
 msgid "SCALING_ON_INVERSE"
 msgstr ""
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Screenshot huelen"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Basis Beweegung"
+
 msgid "SCREEN_EFFECT"
 msgstr ""
 
@@ -6143,6 +6307,33 @@ msgstr ""
 msgid "SFX_VOLUME"
 msgstr "SFX Lautstäerkt"
 
+msgid "SHADOW_FILTERING"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Weis d'Tutorialen (an dësem Spill)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Weis d'Tutorialen (an dësem Spill)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Auto ({0}x{1})"
+
 msgid "SHIFT"
 msgstr "Shift"
 
@@ -6257,6 +6448,18 @@ msgstr ""
 
 msgid "SIZE_COLON"
 msgstr ""
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Wolleken Simulatiouns Multiplikator:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "Dëse Panneau weist d'Chifferen di vun den Auto-Évo Viraussoe genotzt ginn. Di total Energie, déi eng Spezies notze kann an d'Käschte pro Individuum an der Spezies determinéieren di schlussendlech Populatioun.Auto-Évo notzt e vereinfachte model vun der Realitéit fir auszerechnen, wéi gutt eng Aart ofschneit, baséierend op der Energie, déi se kréie konnten. Fir all Ernierungsquell gëtt gewise wéi vill Energie d'Aart dovu kritt huet. Em plus gëtt d'total Energie déi zu Verfügung steet gewisen. De Rapport un Energie déi d'Aart vun der totaler Energie kritt baséiert dorobber wéi grouss hier Fitness ass am verglach mat der totaler Fitness. Fitness ass eng Metrik dovu wéi gutt d'Spezies eng Ernierungsquell notze kann."
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
+msgstr "Bescht Gebitt:"
 
 msgid "SLIDESHOW"
 msgstr ""
@@ -7055,6 +7258,15 @@ msgstr ""
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr ""
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr ""
+"Dei hei Sektioun weist di total Balance (Produktioun - Verbrauch) fier all Stoff.\n"
+"Fir ze iwwerliewen muss d'Balance positif sinn.\n"
+"Den Menü hei drenner kann benotzt ginn fir ze gesinn wat passéiert wann d'Zell verschidde Stoffer net huet.\n"
+"Verschidden Zellen kennen nemmen eng positif ATB Balance areechen wann se multipel Substanzen hun fir ATP ze generéieren.\n"
+"Des sort Zell ass méi schwéier ze spillen."
+
 msgid "TOOLS"
 msgstr "Geschier (Tools)"
 
@@ -7237,6 +7449,10 @@ msgstr ""
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
 msgstr ""
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr "3D Editor"
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""

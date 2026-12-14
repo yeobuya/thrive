@@ -398,7 +398,9 @@ libraries. If desired to only work on one variant of libraries the
 Debug versions offer easier native code development / more robust
 error condition checking. And the GDExtension library is required in
 debug mode when running Thrive through Godot without exporting the
-game.
+game. When working on anything physics related, always use the debug
+libraries, see [Working with
+Physics](architecture.md#working-with-physics) for more info.
 
 Note that the way to prepare the libraries for distribution requires
 two computers: a computer with Linux (a virtual machine likely works),
@@ -587,6 +589,34 @@ so you need to do the merge from the command line. If for some reason the merge 
 doesn't work, make sure the `merge_drivers/merge-po-smart.sh` file is executable
 (`chmod +x merge_drivers/merge-po-smart.sh`).
 
+## Running Tests
+
+The Godot tests need the Godot assets to be imported, so open the
+project in the Godot editor once (after cloning or after pulling
+asset changes) before running them. They also need Godot .NET to be
+in `PATH` as `godot-mono` or `godot`, and the [native
+libraries](#native-libraries) to be installed.
+
+To run all tests:
+
+```sh
+dotnet run --project Scripts -- test
+```
+
+To run only the code-only tests (which don't need Godot) or only the
+Godot tests:
+
+```sh
+dotnet run --project Scripts -- test --godot false
+dotnet run --project Scripts -- test --godot true
+```
+
+To only run some tests, add a filter, for example: `--filter
+"FullyQualifiedName~MicrobeSpeciesTests"`.
+
+For more details, including running the tests from an IDE or the
+Godot editor and troubleshooting, see [testing.md](testing.md).
+
 ## Running the Format Checks
 
 When you are getting ready to commit you should run `dotnet run
@@ -677,6 +707,25 @@ LFS data. Please see above the LFS instructions and try doing it again
 with those instructions until the downloaded image files can be
 opened. After that Godot should be able to import all the assets
 properly.
+
+### Assets look or sound wrong after pulling changes
+
+When the import settings of an existing asset are changed, Godot
+might not automatically reimport that asset on other computers. So after
+pulling changes or switching branches, you may have outdated imported
+versions of some assets. This can show up as, for example, sounds
+playing wrong (such as not looping or looping when they shouldn't),
+textures looking wrong, or models being broken.
+
+To fix this, close the Godot editor and delete the `.godot/imported`
+folder inside your Thrive folder. When you open the project in Godot
+again, it will reimport all the assets. This will take a while. You
+can also delete the whole `.godot` folder, but that also removes your
+local editor settings for the project.
+
+If you only know which assets were changed, you can alternatively
+select them in the Godot editor file system dock and use the
+"Reimport" button in the Import tab.
 
 ### Native build issues on Mac
 

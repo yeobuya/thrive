@@ -426,6 +426,70 @@ public static class MicrobeColonyHelpers
     }
 
     /// <summary>
+    ///   Calculates the squared distance between the closest cells of two entities. If an entity is a colony leader,
+    ///   all of its colony members are considered, otherwise just the entity's own position is used.
+    /// </summary>
+    /// <remarks>
+    ///   <para>
+    ///     This uses cell centre positions, so the distance between membranes is less than this returns. Unlike
+    ///     comparing just the positions of colony leaders, this works also for big colonies where the leader cells
+    ///     cannot get close to each other.
+    ///   </para>
+    /// </remarks>
+    /// <param name="first">First entity, must have a <see cref="WorldPosition"/></param>
+    /// <param name="second">Second entity, must have a <see cref="WorldPosition"/></param>
+    /// <returns>The squared distance between the closest cells</returns>
+    public static float CalculateClosestCellDistanceSquared(in Entity first, in Entity second)
+    {
+        if (!first.TryGet<MicrobeColony>(out var colony))
+            return CalculateDistanceSquaredToClosestCell(first.Get<WorldPosition>().Position, second);
+
+        // The leader is included in the colony members so it doesn't need separate handling
+        float closestDistanceSquared = float.MaxValue;
+
+        foreach (var member in colony.ColonyMembers)
+        {
+            if (!member.IsAliveAndHas<WorldPosition>())
+                continue;
+
+            // This looks up the other colony's members once for each loop iteration, but the only alternative
+            // would be temporary memory
+            var distanceSquared = CalculateDistanceSquaredToClosestCell(member.Get<WorldPosition>().Position, second);
+
+            if (distanceSquared < closestDistanceSquared)
+                closestDistanceSquared = distanceSquared;
+        }
+
+        return closestDistanceSquared;
+    }
+
+    /// <summary>
+    ///   Calculates the squared distance from a point to the closest cell of an entity (taking colony members into
+    ///   account if the entity is a colony leader)
+    /// </summary>
+    public static float CalculateDistanceSquaredToClosestCell(Vector3 point, in Entity entity)
+    {
+        if (!entity.TryGet<MicrobeColony>(out var colony))
+            return point.DistanceSquaredTo(entity.Get<WorldPosition>().Position);
+
+        // The leader is included in the colony members so it doesn't need separate handling
+        float closestDistanceSquared = float.MaxValue;
+
+        foreach (var member in colony.ColonyMembers)
+        {
+            if (!member.IsAliveAndHas<WorldPosition>())
+                continue;
+
+            var distanceSquared = point.DistanceSquaredTo(member.Get<WorldPosition>().Position);
+
+            if (distanceSquared < closestDistanceSquared)
+                closestDistanceSquared = distanceSquared;
+        }
+
+        return closestDistanceSquared;
+    }
+
+    /// <summary>
     ///   Perform an action for all members of this cell's colony other than the leader
     /// </summary>
     public static void PerformForOtherColonyMembersThanLeader(this ref MicrobeColony colony, Action<Entity> action)
@@ -1046,11 +1110,15 @@ public static class MicrobeColonyHelpers
 
         // Actomyosin acts as the key buff to keep the rotation rate reasonable. This is a float as multiple actomyosin
         // per cell give a small extra bonus
-        float actomyosinCount = 0;
+        float effectiveActomyosinCount = 0;
         float totalRotationSpeed = 0;
         bool leader = true;
 
-        // We first calculate the actomyosin bonus, because the individual cell calculations will be using it.
+        // We first calculate the axon and actomyosin bonuses, because the individual cell calculations will be using
+        // them.
+        var axonPower = 0.0f;
+        var axonCount = 0;
+
         foreach (var colonyMember in colony.ColonyMembers)
         {
             try
@@ -1058,7 +1126,13 @@ public static class MicrobeColonyHelpers
                 ref var memberOrganelleContainer = ref colonyMember.Get<OrganelleContainer>();
                 var memberTotalSpecializationBonus = colonyMember.Get<SpecializationFactor>().TotalSpecializationBonus;
 
-                actomyosinCount += memberOrganelleContainer.CalculateEffectiveActomyosinCount() *
+                if (memberOrganelleContainer.HasAxon)
+                {
+                    axonPower += memberTotalSpecializationBonus;
+                    ++axonCount;
+                }
+
+                effectiveActomyosinCount += memberOrganelleContainer.CalculateEffectiveActomyosinCount() *
                     memberTotalSpecializationBonus;
             }
             catch (Exception e)
@@ -1068,8 +1142,10 @@ public static class MicrobeColonyHelpers
             }
         }
 
+        var axonBonus = CellBodyPlanInternalCalculations.CalculateAxonRotationMultiplier(axonPower, axonCount);
         var actomyosinMultiplier =
-            CellBodyPlanInternalCalculations.CalculateActomyosinRotationMultiplier(actomyosinCount);
+            CellBodyPlanInternalCalculations.CalculateActomyosinRotationMultiplier(effectiveActomyosinCount *
+                axonBonus);
 
         foreach (var colonyMember in colony.ColonyMembers)
         {
@@ -1080,8 +1156,8 @@ public static class MicrobeColonyHelpers
                     colonyMember.Get<SpecializationFactor>().TotalSpecializationBonus;
 
                 var rawRotation = MicrobeInternalCalculations.CalculateRotationSpeed(
-                    memberOrganelleContainer.Organelles!.Organelles, memberTotalSpecializationBonus,
-                    actomyosinMultiplier);
+                    memberOrganelleContainer.Organelles!.Organelles, memberTotalSpecializationBonus *
+                    axonBonus, actomyosinMultiplier);
 
                 // Bonus from position
                 if (!leader)
@@ -1675,6 +1751,20 @@ public static class MicrobeColonyHelpers
         CommandBuffer recorder, bool removeAttachedComponent = true)
     {
         recorder.Remove<MicrobeColonyMember>(removedMember);
+
+        // Cavity cells depend on the organism and cannot survive after losing their colony membership.
+        if (removedMember.Has<MulticellularSpeciesMember>() &&
+            removedMember.Get<MulticellularSpeciesMember>().IsCavity())
+        {
+            try
+            {
+                removedMember.Get<Health>().Kill();
+            }
+            catch (Exception e)
+            {
+                GD.PrintErr("Failed to kill detaching cavity cell: ", e);
+            }
+        }
 
         if (removeAttachedComponent)
             recorder.Remove<AttachedToEntity>(removedMember);

@@ -84,6 +84,8 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
 
     private bool playerWasDigested;
 
+    private bool pendingGameteShot;
+
     private bool showingRevertPrompt;
     private double timeShowingRevertPopup;
 
@@ -176,6 +178,7 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
     public override void _ExitTree()
     {
         base._ExitTree();
+        pendingGameteShot = false;
         Localization.Instance.OnTranslationsChanged -= OnTranslationsChanged;
         Settings.Instance.AlternativeTimescale.OnChanged -= OnAlternativeTimescaleChanged;
     }
@@ -206,7 +209,20 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
         }
 
         if (!PauseManager.Instance.Paused)
+        {
             timeShowingRevertPopup += delta;
+
+            if (pendingGameteShot)
+            {
+                pendingGameteShot = false;
+
+                if (!editorButton.Disabled && !stage.MovingToEditor && stage.HasAlivePlayer &&
+                    stage.PlayerUsesSexualReproduction())
+                {
+                    ShootGamete(stage);
+                }
+            }
+        }
 
         if (timeShowingRevertPopup > SHOW_REVERT_POPUP_FOR)
         {
@@ -257,20 +273,18 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
             return;
         }
 
-        if (stage.HasAlivePlayer)
+        if (stage.HasAlivePlayer && stage.PlayerUsesSexualReproduction())
         {
-            if (stage.PlayerUsesSexualReproduction())
+            // If the player is using sexual reproduction, shoot a gamete instead of entering the editor
+            if (PauseManager.Instance.Paused)
             {
-                // If the player is using sexual reproduction, instead shoot a gamete
-                GUICommon.Instance.PlayButtonPressSound();
-
-                stage.PlayerShootGamete();
-
-                // Disable button until it becomes available again after player gets more resources to shoot again
-                editorButton.Disabled = true;
-
+                // Except if paused, then queue shooting a gamete
+                pendingGameteShot = true;
                 return;
             }
+
+            ShootGamete(stage);
+            return;
         }
 
         base.EditorButtonPressed();
@@ -554,7 +568,7 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
             stage.Player.Get<Engulfable>().PhagocytosisStep is PhagocytosisPhase.None or PhagocytosisPhase.Ingestion)
         {
             playerWasDigested = false;
-            healthBar.TintProgress = defaultHealthBarColour;
+            healthBar.TintProgress = DefaultHealthBarColour;
             base.UpdateHealth(delta);
             return;
         }
@@ -646,7 +660,7 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
 
         var playerStorage = GetPlayerStorage();
 
-        foreach (var (compound, bar) in compoundBars)
+        foreach (var (compound, bar) in CompoundBars)
         {
             if (bar.Visible)
                 continue;
@@ -663,10 +677,10 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
     {
         if (!stage!.Player.Has<MicrobeColony>())
         {
-            return GetPlayerUsefulCompounds()!.AreAnySpecificallySetUseful(allAgents);
+            return GetPlayerUsefulCompounds()!.AreAnySpecificallySetUseful(AllAgents);
         }
 
-        return stage.Player.Get<MicrobeColony>().GetCompounds().AnyIsUsefulInAnyCompoundBag(allAgents);
+        return stage.Player.Get<MicrobeColony>().GetCompounds().AnyIsUsefulInAnyCompoundBag(AllAgents);
     }
 
     protected override ICompoundStorage GetPlayerStorage()
@@ -918,6 +932,16 @@ public partial class MicrobeHUD : CreatureStageHUDBase<MicrobeStage>
                 item.SetDescription($"{MathF.Round(health.CurrentHealth, 1)}/{MathF.Round(health.MaxHealth, 1)}");
             }
         }
+    }
+
+    private void ShootGamete(MicrobeStage currentStage)
+    {
+        pendingGameteShot = false;
+        GUICommon.Instance.PlayButtonPressSound();
+        currentStage.PlayerShootGamete();
+
+        // Disable the button until the player has enough resources to shoot again
+        editorButton.Disabled = true;
     }
 
     private void OnAlternativeTimescaleChanged(float value)

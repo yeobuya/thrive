@@ -14,7 +14,7 @@ using Systems;
 /// </summary>
 public struct OrganelleContainer : IArchivableComponent
 {
-    public const ushort SERIALIZATION_VERSION = 1;
+    public const ushort SERIALIZATION_VERSION = 2;
 
     /// <summary>
     ///   Instances of all the organelles in this entity. This is saved but components are not saved. This means
@@ -134,6 +134,8 @@ public struct OrganelleContainer : IArchivableComponent
 
     public bool HasBindingAgent;
 
+    public bool HasAxon;
+
     /// <summary>
     ///   Set true once all organelles are divided to not continuously run code that is triggered when a cell is ready
     ///   to reproduce.
@@ -172,6 +174,8 @@ public struct OrganelleContainer : IArchivableComponent
 
     public void WriteToArchive(ISArchiveWriter writer)
     {
+        writer.Write(HasAxon);
+
         writer.WriteObjectOrNull(Organelles);
 
         if (AvailableEnzymes != null)
@@ -218,8 +222,20 @@ public static class OrganelleContainerHelpers
         if (version is > OrganelleContainer.SERIALIZATION_VERSION or <= 0)
             throw new InvalidArchiveVersionException(version, OrganelleContainer.SERIALIZATION_VERSION);
 
+        // For older versions, Multicellular species should not have had the Axon at all
+        bool hasAxon;
+        if (version < 2)
+        {
+            hasAxon = false;
+        }
+        else
+        {
+            hasAxon = reader.ReadBool();
+        }
+
         return new OrganelleContainer
         {
+            HasAxon = hasAxon,
             Organelles = reader.ReadObjectOrNull<OrganelleLayout<PlacedOrganelle>>(),
             AvailableEnzymes = reader.ReadObjectOrNull<Dictionary<Enzyme, int>>(),
             AvailableToxinTypes = reader.ReadObjectOrNull<Dictionary<ToxinType, int>>(),
@@ -333,8 +349,19 @@ public static class OrganelleContainerHelpers
         return result;
     }
 
+    /// <summary>
+    ///   Creates the placed organelles from a cell definition and calculates the layout statistics
+    /// </summary>
+    /// <param name="container">The container to set up</param>
+    /// <param name="cellDefinition">Definition to get the organelles from</param>
+    /// <param name="totalSpecializationBonus">
+    ///   Total specialization of the cell (including adjacency and the organism size penalty when relevant), needs
+    ///   to match <see cref="SpecializationFactor.TotalSpecializationBonus"/>
+    /// </param>
+    /// <param name="workMemory1">Temporary memory for hex calculations</param>
+    /// <param name="workMemory2">Second temporary memory for hex calculations</param>
     public static void CreateOrganelleLayout(this ref OrganelleContainer container, ICellDefinition cellDefinition,
-        List<Hex> workMemory1, List<Hex> workMemory2)
+        float totalSpecializationBonus, List<Hex> workMemory1, List<Hex> workMemory2)
     {
         // Set an initial rotation rate that will be reset after this is properly calculated
         container.RotationSpeed = 0.5f;
@@ -354,7 +381,7 @@ public static class OrganelleContainerHelpers
             }, workMemory1, workMemory2);
         }
 
-        container.CalculateOrganelleLayoutStatistics(cellDefinition.CellTypeSpecializationBonus);
+        container.CalculateOrganelleLayoutStatistics(totalSpecializationBonus);
 
         container.AllOrganellesDivided = false;
 
@@ -378,7 +405,8 @@ public static class OrganelleContainerHelpers
         in Entity entity, ICellDefinition cellDefinition, Species baseReproductionCostFrom,
         IWorldSimulation worldSimulation, List<Hex> workMemory1, List<Hex> workMemory2)
     {
-        container.CreateOrganelleLayout(cellDefinition, workMemory1, workMemory2);
+        container.CreateOrganelleLayout(cellDefinition, specializationFactor.TotalSpecializationBonus, workMemory1,
+            workMemory2);
         container.UpdateEngulfingSizeData(ref entity.Get<Engulfer>(), ref entity.Get<Engulfable>(),
             cellDefinition.IsBacteria);
 
@@ -596,6 +624,7 @@ public static class OrganelleContainerHelpers
         container.OrganellesCapacity = 0;
         container.HasSignalingAgent = false;
         container.HasBindingAgent = false;
+        container.HasAxon = false;
         container.HydrogenSulfideProtection = false;
         container.HeatCollection = 0;
         container.OxygenUsingOrganelles = 0;
@@ -676,6 +705,9 @@ public static class OrganelleContainerHelpers
                     container.ActomyosinComponents.Add(actomyosinComponent);
                 }
             }
+
+            if (organelleDefinition.HasAxonFeature)
+                container.HasAxon = true;
 
             if (organelleDefinition.HasSignalingFeature)
                 container.HasSignalingAgent = true;

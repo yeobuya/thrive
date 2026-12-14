@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-30 15:45+0200\n"
-"PO-Revision-Date: 2026-05-22 15:37+0000\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: William <William.berger@outlook.be>\n"
 "Language-Team: Dutch (Belgium) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/nl_BE/>\n"
 "Language: nl_BE\n"
@@ -351,6 +351,7 @@ msgstr "Waterstofsulfide"
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "ATP Balans"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Met alle noodzakelijke stoffen"
 
@@ -407,6 +408,14 @@ msgstr "(kost van organellen, membranen en andere items in de bewerker)"
 
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Automatisch opslaan tijdens het spelen"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "BEVESTIGEN"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "{0} bevolking veranderd met {1} door: {2}"
 
 msgid "AUTO_EVO"
 msgstr "Auto-Evo"
@@ -727,6 +736,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Kan niet verzwelgen"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Kan mod info niet laden voor {0}"
 
@@ -756,6 +768,9 @@ msgstr "heel weinig"
 
 msgid "CAUTIOUS"
 msgstr "Voorzichtig"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr ""
 
 msgid "CELL"
 msgstr "Cel"
@@ -812,12 +827,23 @@ msgstr ""
 msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr ""
 
+msgid "CELL_IS_CAVITY"
+msgstr ""
+
+#, fuzzy
+msgid "CELL_IS_CAVITY_TOOLTIP"
+msgstr "Pauzeer het spel"
+
 #, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr "Pauzeer het spel"
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
+
+#, fuzzy
+msgid "CELL_SIZE"
+msgstr "Cellen"
 
 #, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
@@ -844,6 +870,9 @@ msgstr "De gekozen bestandsnaam ({0}) bestaat al. Wil je dit overschrijven?"
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Veranderingsnotities zijn te lang"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 #, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -1059,6 +1088,14 @@ msgstr "Totale populatie:"
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "{0} bevolking veranderd met {1} door: {2}"
 
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Totale populatie:"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Totale populatie:"
+
 msgid "COLOUR"
 msgstr "Kleur"
 
@@ -1232,6 +1269,22 @@ msgstr "Balansen van de Chemische Verbindingen"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Wolken met chemische stoffen"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Wolken met chemische stoffen"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -1914,6 +1967,10 @@ msgid "DIFFICULTY"
 msgstr ""
 
 #, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr "Aangepast"
+
+#, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr "Aangepast"
 
@@ -2266,6 +2323,16 @@ msgstr ""
 "Om naar het volgende tabblad te gaan druk je op de volgende knop rechts onder."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"Welkom bij de Microbe Editor.\n"
+"Hier kan je zien wat er is gebeurd sinds het begin van het spel of wanneer je het laatste in de editor was. Dan kan je hier ook aanpassingen maken aan je soort.\n"
+"\n"
+"In dit tabblad kan je een verslag zien van welke soorten er bestaan, waar en wat hun populaties zijn. Je kan ook omgevingsveranderingen zien bovenaan.\n"
+"\n"
+"Om naar het volgende tabblad te gaan druk je op de volgende knop rechts onder."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "Welkom bij de Microbe Editor.\n"
@@ -2307,6 +2374,16 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"Welkom bij de Microbe Editor.\n"
+"Hier kan je zien wat er is gebeurd sinds het begin van het spel of wanneer je het laatste in de editor was. Dan kan je hier ook aanpassingen maken aan je soort.\n"
+"\n"
+"In dit tabblad kan je een verslag zien van welke soorten er bestaan, waar en wat hun populaties zijn. Je kan ook omgevingsveranderingen zien bovenaan.\n"
+"\n"
+"Om naar het volgende tabblad te gaan druk je op de volgende knop rechts onder."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Welkom bij de Microbe Editor.\n"
 "Hier kan je zien wat er is gebeurd sinds het begin van het spel of wanneer je het laatste in de editor was. Dan kan je hier ook aanpassingen maken aan je soort.\n"
@@ -2772,6 +2849,9 @@ msgstr "Vergif vuren"
 #, fuzzy
 msgid "FIRE_TOXIN_TOOLTIP"
 msgstr "Zelfmoord"
+
+msgid "FIRST_CELL_CANNOT_BE_CAVITY"
+msgstr ""
 
 msgid "FLAGELLUM"
 msgstr "Flagellum"
@@ -4576,6 +4656,13 @@ msgstr ""
 "Volg de lijn van uw cel naar de nabijgelegen glucose."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Verzamel glucose (witte wolken) door eroverheen te bewegen.\n"
+"Je cel heeft glucose nodig om energie te produceren en in leven te blijven.\n"
+"Volg de lijn van uw cel naar de nabijgelegen glucose."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Verzamel glucose (witte wolken) door eroverheen te bewegen.\n"
@@ -4720,6 +4807,14 @@ msgstr "Minimum Hoeveelheid om te Detecteren:"
 msgid "MINIMUM_VERSION"
 msgstr "Minimum:"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "Totale populatie:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "Totale populatie:"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "Niet toegestaan om minder dan {0} dataset(s) te tonen!"
 
@@ -4802,6 +4897,9 @@ msgstr "{0}: oproep van de ontlaadfunctie van de mods assembly mislukte"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0}: Gespecificeerde mod klasse \"{1}\" niet gevonden in de mods assembly"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0}: Oproep van de initialisatiefunctie van de mods assembly mislukte"
 
@@ -4810,6 +4908,9 @@ msgstr "{0}: Oproep van de initialisatiefunctie van de mods assembly mislukte me
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0}: laden van assembly mislukte met een uitzondering: {1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0}: oproep van de ontlaadfunctie van de mods assembly mislukte"
@@ -4820,14 +4921,32 @@ msgstr "{0}: oproep van de ontlaadfunctie van de mods assembly mislukte met een 
 msgid "MOD_AUTHOR"
 msgstr "Auteur van de mod:"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Mod creatie gefaald"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Mod Omschrijving:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Mod lange omschrijving:"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0}: mods Harmony laden mislukte met een uitzondering: {1}"
@@ -4841,14 +4960,29 @@ msgstr "{0}: heeft geen laadbare bronnen"
 msgid "MOD_ICON_FILE"
 msgstr "Icoon Bestand:"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Mod info URL:"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Interne (folder) Naam:"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Mod Licentie:"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Errors tijdens het laden van mods"
@@ -4868,17 +5002,32 @@ msgstr "1 of meerdere mods vereisen een game restart om fantsoenlijk te laden of
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Maximaal ondersteunde Thrive versie:"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Minimaal vereiste Thrive versie:"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Mod Naam:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Mod .pck bestand:"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Aangeraden Thrive versie:"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod om te uploaden:"
@@ -4888,6 +5037,9 @@ msgstr "Mod Uploader"
 
 msgid "MOD_VERSION"
 msgstr "Mod Versie:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 #, fuzzy
 msgid "MONITOR_AUTO"
@@ -5282,6 +5434,9 @@ msgstr "November"
 msgid "NO_AI"
 msgstr "Geen AI"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Geen data om te tonen"
 
@@ -5506,6 +5661,10 @@ msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr "Steek hiermee andere cellen."
 
 #, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Steek hiermee andere cellen."
+
+#, fuzzy
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Organel plaatsen"
 
@@ -5564,6 +5723,10 @@ msgstr ""
 "Gefocuste microben zullen over grotere afstanden naar brokken of prooien zoeken\n"
 "en misschien veel ambitieuzer over brokken zijn.\n"
 "Responsieve microben zullen sneller overschakelen naar nieuwe doelen."
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Pauzeer het spel"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Organismestatistieken"
@@ -6020,6 +6183,10 @@ msgstr "@"
 
 #, fuzzy
 msgid "PROCESS_INACTIVE"
+msgstr "Celprocessen"
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
 msgstr "Celprocessen"
 
 #, fuzzy
@@ -6540,6 +6707,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr ""
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Neem een schermopname"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Opslaan mislukt"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Externe effecten:"
 
@@ -6692,6 +6867,34 @@ msgstr "{0} bevolking veranderd met {1} door: {2}"
 msgid "SFX_VOLUME"
 msgstr "Volume Geluidseffecten"
 
+#, fuzzy
+msgid "SHADOW_FILTERING"
+msgstr "Anistropische filtering:"
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Voeg een nieuwe sneltoets toe"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Voeg een nieuwe sneltoets toe"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Resolutie:"
+
 msgid "SHIFT"
 msgstr "Shift"
 
@@ -6825,6 +7028,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Grootte:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Vermenigvuldiger voor mutatiekost"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(kost van organellen, membranen en andere items in de bewerker)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Grootte:"
 
 msgid "SLIDESHOW"
@@ -7668,6 +7883,10 @@ msgstr "Toleranties worden door sommige organellen zowel positief als negatief b
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr "Flexibiliteit:"
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr "{0} (x{1})"
+
 msgid "TOOLS"
 msgstr "Hulpmiddelen"
 
@@ -7774,6 +7993,7 @@ msgstr "Verandert [thrive:compound type=\"atp\"][/thrive:compound] in [thrive:co
 msgid "TOXISOME"
 msgstr "Oxytoxisoom"
 
+#, fuzzy
 msgid "TOXISOME_DESCRIPTION"
 msgstr "Een aangepast metabolosoom die verantwoordelijk is voor de productie van een oervorm van de toxine [thrive:compound type=\\\"oxytoxy\\\"][/thrive:compound]. Het kan aangepast worden om de effecten van het geproduceerde toxinetype te vervangen door andere effecten die mogelijk [thrive:compound type=\"oxygen\"][/thrive:compound] zullen nodig hebben om te produceren."
 
@@ -8007,6 +8227,13 @@ msgstr ""
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+"U bent in de ontbind-modus gekomen. In deze modus kun je op kolonieleden klikken om ze te ontbinden.\n"
+"\n"
+"Om de kolonie helemaal te verlaten kun je op je eigen cel klikken of op de unbind all-toets drukken."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "U bent in de ontbind-modus gekomen. In deze modus kun je op kolonieleden klikken om ze te ontbinden.\n"
 "\n"

@@ -43,9 +43,7 @@ public class AddCellWithOrganelle : IMutationStrategy<Species>
     public static AddCellWithOrganelle ThatCreateCompound(CompoundDefinition compound,
         Direction direction = Direction.Neutral)
     {
-        return new AddCellWithOrganelle(organelle =>
-                Enumerable.Any(organelle.RunnableProcesses, proc => proc.Process.Outputs.ContainsKey(compound)),
-            direction);
+        return new AddCellWithOrganelle(organelle => organelle.HasDefaultProcessOutput(compound), direction);
     }
 
     public static AddCellWithOrganelle ThatCreateCompound(Compound compound,
@@ -76,7 +74,7 @@ public class AddCellWithOrganelle : IMutationStrategy<Species>
     }
 
     public List<Mutant>? MutationsOf(Species baseSpecies, double mp, bool lawk, Random random,
-        BiomeConditions biomeToConsider)
+        BiomeConditions biomeToConsider, SimulationCache cache)
     {
         if (baseSpecies is not MulticellularSpecies baseMulticellularSpecies)
             return null;
@@ -118,11 +116,35 @@ public class AddCellWithOrganelle : IMutationStrategy<Species>
 
             // If there is already a Cell Type with this organelle, add more of this type adjacent to existing,
             // trying multiple configurations.
-            // Otherwise, create a new Cell Type with this Organelle, and place a new cell on the center line.
+            // Otherwise, create a new Cell Type with this organelle, and place a new cell on the center line.
+            // Also attempt adding another copy of the organelle to this cell type instead.
             if (highestTargetOrganelleCount > 0)
             {
                 AddExistingCellType(mp, baseCellTypes, mostSuitableIndex, baseMulticellularSpecies, baseCells,
                     baseCellsCount, workMemory1, workMemory2, mutated);
+
+                // Don't add duplicate unique organelles
+                if (organelle.Unique && baseCellTypes[mostSuitableIndex].Organelles.Select(x => x.Definition)
+                        .Contains(organelle))
+                {
+                    continue;
+                }
+
+                var cost = organelle.MPCost * Constants.MULTICELLULAR_EDITOR_COST_FACTOR;
+                if (mp < cost)
+                    continue;
+
+                var newSpecies = baseMulticellularSpecies.Clone(true, false);
+
+                // In the rare case that adding the organelle fails, this can skip adding it to be tested as the species
+                // is not any different
+                if (!AddOrganelle(organelle, direction, newSpecies.ModifiableCellTypes[mostSuitableIndex], workMemory1,
+                        workMemory2, workMemory3, random))
+                {
+                    continue;
+                }
+
+                mutated.Add(new Mutant(newSpecies, mp - cost));
             }
             else
             {

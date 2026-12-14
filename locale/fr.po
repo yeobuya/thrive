@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-30 15:45+0200\n"
-"PO-Revision-Date: 2026-10-29 08:21+0000\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-12-10 09:45+0000\n"
 "Last-Translator: syl <syl@gresille.org>\n"
 "Language-Team: French <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/fr/>\n"
 "Language: fr\n"
@@ -105,11 +105,10 @@ msgstr ""
 "Les microbes sessiles seront immobiles en l'attente d'un changement dans leur environnement."
 
 msgid "ACTOMYOSIN"
-msgstr ""
+msgstr "Actomyosine"
 
-#, fuzzy
 msgid "ACTOMYOSIN_DESCRIPTION"
-msgstr "La description est manquante"
+msgstr "Les actomyosines sont de simple structures musculaire que les colonies cellulaires peuvent utiliser pour bouger ou tourner dans une direction plus efficacement. Elles ne sont pas disponibles pour les membranes de type mur car elles dépendent de la contraction de la colonie pour fonctionner. Et donc en conséquence, elles sont le plus efficace quand il y en a une seulement par cellule et sur plusieurs cellules d'une colonie donnée."
 
 #, fuzzy
 msgid "ACTOMYOSIN_PROCESSES_DESCRIPTION"
@@ -347,6 +346,7 @@ msgstr "Sans sulfure d'hydrogène"
 msgid "ATP_BALANCE_WITHOUT_IRON"
 msgstr "Sans fer"
 
+#, fuzzy
 msgid "ATP_BALANCE_WITH_ALL_COMPOUNDS"
 msgstr "Avec tous les composés requis"
 
@@ -400,6 +400,14 @@ msgstr "(pourcentage du changement de population que l'Auto-Évo applique à l'e
 
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Sauvegarde automatique en jeu"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "Ordre de croissance"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "(si elle est activée, la vitesse de croissance est plafonnée, si elle est désactivée, seuls les composés disponibles affectent la vitesse de croissance)"
 
 msgid "AUTO_EVO"
 msgstr "Auto-Évo"
@@ -710,6 +718,9 @@ msgstr "Ne peut pas réduire la puissance cérébrale pour retourner aux phases 
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Impossible d'écrire la sauvegarde"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr "Impossible de charger plus d'informations pour le mod « {0} »"
 
@@ -739,6 +750,9 @@ msgstr "très peu"
 
 msgid "CAUTIOUS"
 msgstr "Prudent"
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
+msgstr ""
 
 msgid "CELL"
 msgstr "Cellule"
@@ -799,6 +813,15 @@ msgstr "Dans cet onglet vous pouvez voir la disposition complète actuelle qui e
 msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr "Cliquez sur une cellule pour commencer à la déplacer. Déplacez les cellules à des positions que vous voulez. Toutes les cellules doivent être connectées et être proche de l'endroit où elles doivent être dans la structure. Editer les organites peut créer des chevauchements qui doivent être résolus pour que la disposition manuelle soit correcte. Quitter le mode the disposition manuel perd tous les changements en cours."
 
+msgid "CELL_IS_CAVITY"
+msgstr ""
+
+#, fuzzy
+msgid "CELL_IS_CAVITY_TOOLTIP"
+msgstr ""
+"Vitesse de rotation de la cellule. Les cellules plus grosse tournent plus lentement mais des cils peuvent être ajoutés pour compenser.\n"
+"Le placement des organites impacte la rotation, les organites les plus loin du centre réduisant moins la vitesse de rotation."
+
 #, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr ""
@@ -808,6 +831,10 @@ msgstr ""
 #, fuzzy
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr "Veuillez patienter, calcule de la disposition du corps en cours..."
+
+#, fuzzy
+msgid "CELL_SIZE"
+msgstr "Cellules"
 
 #, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
@@ -842,6 +869,9 @@ msgstr "La sauvegarde sélectionnée ({0}) existe déjà. Écraser le fichier 
 
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Les notes de changement sont trop longues"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 #, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -1044,6 +1074,14 @@ msgstr "Rotation :"
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "(si elle est activée, la vitesse de croissance est plafonnée, si elle est désactivée, seuls les composés disponibles affectent la vitesse de croissance)"
 
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "Rotation :"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "Rotation :"
+
 msgid "COLOUR"
 msgstr "Couleur"
 
@@ -1196,6 +1234,22 @@ msgstr "Élevé"
 
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Bas"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Bas"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr "Très élevé"
@@ -1859,6 +1913,19 @@ msgid "DIFFICULTY"
 msgstr "Difficulté"
 
 #, fuzzy
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr ""
+"Difficulté prédéfinie : {0}\n"
+"Multiplicateur du cout de mutation : {1}\n"
+"Taux de mutation de l'IA : {2}\n"
+"Densité des nuages de composés : {3}\n"
+"Pénalité de population à la mort du joueur : {4}\n"
+"Rétention de glucose environnementale : {5}\n"
+"Multiplicateur du cout de l'osmorégulation : {6}\n"
+"Don de nuage de glucose en quittant l'éditeur : {7}\n"
+"Limiter l'utilisation des composés de croissance : {8}"
+
+#, fuzzy
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr ""
 "Difficulté prédéfinie : {0}\n"
@@ -2205,6 +2272,17 @@ msgstr ""
 "Si votre cellule est pas encore prête pour le noyau, vous pouvez utiliser le [b]bouton « Annuler »[/b] pour [u]retirer[/u] le noyau."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"Pour continuer a progresser, vous voudres placer un [b]noyau[/b].\n"
+"\n"
+"Ajouter un [b]noyau[/b] débloquera des organites plus complexes, comme les [b]agents liants[/b], qui vous permettent de vous lier avec d'autres cellules de votre espèce et de devenir [u]multicellulaire[/u].\n"
+"\n"
+"Essayez de placer un [b]noyau[/b] pour fermer ce tutoriel.\n"
+"\n"
+"Si votre cellule est pas encore prête pour le noyau, vous pouvez utiliser le [b]bouton « Annuler »[/b] pour [u]retirer[/u] le noyau."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "Pour continuer a progresser, vous voudres placer un [b]noyau[/b].\n"
@@ -2257,6 +2335,17 @@ msgstr ""
 "Il n’est pas nécessaire de viser à faire avancer les étapes immédiatement, mais voir les conditions peut aider dans la planification de vos éditions futures de cellules.\n"
 "\n"
 "[u]Pressez le boutton critères[/u] en bas du panneau de droite maitenant pour voir comment se porte vos espèces."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
+msgstr ""
+"Pour continuer a progresser, vous voudres placer un [b]noyau[/b].\n"
+"\n"
+"Ajouter un [b]noyau[/b] débloquera des organites plus complexes, comme les [b]agents liants[/b], qui vous permettent de vous lier avec d'autres cellules de votre espèce et de devenir [u]multicellulaire[/u].\n"
+"\n"
+"Essayez de placer un [b]noyau[/b] pour fermer ce tutoriel.\n"
+"\n"
+"Si votre cellule est pas encore prête pour le noyau, vous pouvez utiliser le [b]bouton « Annuler »[/b] pour [u]retirer[/u] le noyau."
 
 msgid "EDIT_MICROBE_FIRST_TIME"
 msgstr "Modifiez votre microbe pour la première fois"
@@ -2681,6 +2770,9 @@ msgstr "Tirer des toxines"
 #, fuzzy
 msgid "FIRE_TOXIN_TOOLTIP"
 msgstr "Projette une toxine causant des dommages aux cellules touchées"
+
+msgid "FIRST_CELL_CANNOT_BE_CAVITY"
+msgstr ""
 
 msgid "FLAGELLUM"
 msgstr "Flagelle"
@@ -4395,6 +4487,15 @@ msgstr ""
 "Pour continuer, appuyez sur le bouton « [b]Devenir multicellulaire[/b] »."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Collectez du [thrive:compound type=\"glucose\"][/thrive:compound] (nuages blancs) en vous déplaçant dessus.\n"
+"\n"
+"Votre cellule a besoin de [thrive:compound type=\"glucose\"][/thrive:compound] afin de produire de l'[thrive:compound type=\"atp\"][/thrive:compound] (énergie) et rester en vie.\n"
+"\n"
+"Suivez la ligne entre votre cellule et le [thrive:compound type=\"glucose\"][/thrive:compound] le plus proche."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Collectez du [thrive:compound type=\"glucose\"][/thrive:compound] (nuages blancs) en vous déplaçant dessus.\n"
@@ -4526,6 +4627,14 @@ msgstr "Quantité minimale à détecter :"
 msgid "MINIMUM_VERSION"
 msgstr "Minimum :"
 
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "population :"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "population :"
+
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "Il n'est pas permis d'afficher moins de {0} datasets !"
 
@@ -4607,6 +4716,9 @@ msgstr "{0} : l'appel de la méthode de déchargement de l'assembly du mod a éc
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr "{0} : la classe de mod spécifiée \"{1}\" n'a pas été trouvée dans l'assembly du mod"
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr "{0} : l'appel à la méthode d'initialisation de l'assembly du mod a échoué"
 
@@ -4615,6 +4727,9 @@ msgstr "{0} : l'appel à la méthode d'initialisation de l'assembleur du mod a �
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
 msgstr "{0} : échec de chargement de l'assemblage avec une exception :{1}"
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
+msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
 msgstr "{0} : l'appel de la méthode de déchargement de l'assembly du mod a échoué"
@@ -4626,14 +4741,32 @@ msgstr "{0} : l'appel de la méthode de déchargement pour l'assemblage des mo
 msgid "MOD_AUTHOR"
 msgstr "Créateur du mod :"
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 msgid "MOD_CREATION_FAILED"
 msgstr "Création du mod échouée"
 
 msgid "MOD_DESCRIPTION"
 msgstr "Description du mod :"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Description longue du mod :"
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
 msgstr "{0} : le chargement du Harmony du mod a échoué avec une exception : {1}"
@@ -4648,14 +4781,29 @@ msgstr "Impossible de charger des ressources de {0}"
 msgid "MOD_ICON_FILE"
 msgstr "Fichier d'icône :"
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
 msgstr "Lien d'information du mod :"
+
+msgid "MOD_INFO_URL_TOOLTIP"
+msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr "Nom interne (dossier) :"
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
 msgstr "Licence du mod :"
+
+msgid "MOD_LICENSE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
 msgstr "Erreurs liées au chargement de mod"
@@ -4676,17 +4824,32 @@ msgstr "Un ou plusieurs mods requièrent un redémarrage du jeu pour se charger 
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr "Version maximale de Thrive supportée :"
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
 msgstr "Version minimale de Thrive requise :"
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_NAME"
 msgstr "Nom du mod :"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_PCK_NAME"
 msgstr "Fichier .pck du mod :"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
 msgstr "Version de Thrive recommandée :"
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
+msgstr ""
 
 msgid "MOD_TO_UPLOAD"
 msgstr "Mod à mettre en ligne :"
@@ -4696,6 +4859,9 @@ msgstr "Téléverseur de mod"
 
 msgid "MOD_VERSION"
 msgstr "Version du mod :"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr "Automatique"
@@ -5102,6 +5268,9 @@ msgstr "Novembre"
 msgid "NO_AI"
 msgstr "Pas d'IA"
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr "Aucune donnée à afficher"
 
@@ -5313,6 +5482,10 @@ msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr "Les axones sont les fibres nerveuses utilisés par les neurones pour communiquer entre eux. Placer cet organite transforme un type de cellule en tissu cérébral."
 
 #, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Peut être utilisé pour attaquer les autres cellules ou pour se défendre contre leurs toxines."
+
+#, fuzzy
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Multicellulaire"
 
@@ -5358,6 +5531,10 @@ msgstr "Déverrouillage des organites activé"
 
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "(certains organites auront des conditions de déverrouillage requises pour les placer)"
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "La valeur utilisée pour générer le monde doit être un entier positif"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Statistiques de l'organisme"
@@ -5814,8 +5991,11 @@ msgid "PROCESS_INACTIVE"
 msgstr "Processus cellulaires"
 
 #, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Explication du volet processus de l'organisme"
+
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
-msgstr "Processus cellulaires"
+msgstr "Explication du volet processus de l'organisme"
 
 #, fuzzy
 msgid "PROCESS_PANEL_TITLE"
@@ -6314,6 +6494,14 @@ msgstr "Proportionel"
 msgid "SCALING_ON_INVERSE"
 msgstr "Inversement proportionnel"
 
+#, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Prendre une capture d'écran"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Sauvegarde échouée"
+
 msgid "SCREEN_EFFECT"
 msgstr "Effets d'écran"
 
@@ -6453,6 +6641,34 @@ msgstr "Gagner passivement des progrès en matière de reproduction"
 msgid "SFX_VOLUME"
 msgstr "Volume des effets spéciaux"
 
+#, fuzzy
+msgid "SHADOW_FILTERING"
+msgstr "Filtrage anisotrope :"
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Exporter toutes les donnée des mondes en format Comma-Separated Values (csv)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Exporter toutes les donnée des mondes en format Comma-Separated Values (csv)"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Automatique ({0}x{1})"
+
 msgid "SHIFT"
 msgstr "Maj"
 
@@ -6571,6 +6787,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "16x"
 
 msgid "SIZE_COLON"
+msgstr "Taille :"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Multiplicateur de cout de mutation"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "(cout des organites, membranes et autres éléments dans l'éditeur)"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Taille :"
 
 msgid "SLIDESHOW"
@@ -7414,6 +7642,20 @@ msgstr ""
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr "Flexibilité :"
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr ""
+"[b]Espèce[/b] \n"
+"   {0}:{1}  \n"
+"[b]Génération[/b] \n"
+"   {2}  \n"
+"[b]Population[/b] \n"
+"   {3}  \n"
+"[b]Couleur[/b] \n"
+"   #{4}  \n"
+"[b]Comportement[/b] \n"
+"   {5}"
+
 msgid "TOOLS"
 msgstr "Outils"
 
@@ -7739,6 +7981,15 @@ msgstr ""
 "La capacité de votre cellule à ingérer des substances est limitée. Cette limite dépend de sa taille ; les plus petites cellules ont une capacité moindre.\n"
 "\n"
 "Lorsqu'elle est pleine, une cellule ne peut plus ingérer d'autres substances. Il faut alors attendre que ces éléments soient digérés pour en ingérer d'autres."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
+msgstr ""
+"Ingérez des objets en vous déplaçant au-dessus d'eux en mode ingestion. Passez en mode ingestion en appuyant sur [thrive:input]g_toggle_engulf[/thrive:input].\n"
+"\n"
+"Arrêtez d'ingérer une fois que l'objet se fait aspirer.\n"
+"\n"
+"La ligne indique l'objet [i]assez petit[/i] pour être ingéré le plus proche mais vous ne parviendrez peut-être pas à l'[i]attraper[/i]."
 
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_TEXT"
 msgstr ""
@@ -8447,6 +8698,7 @@ msgstr "Seulement disponible à partir de la phase multicellulaire."
 msgid "WIKI_AXON_SCIENTIFIC_BACKGROUND"
 msgstr "À venir"
 
+#, fuzzy
 msgid "WIKI_AXON_STRATEGY"
 msgstr "L'ajout d'[b]axones[/b] est essentiel pour atteindre les étapes suivantes. Il est recommandé d'ajouter un [b]axone[/b] à plusieurs types de cellules dans votre organisme multicellulaire, mais en ajouter plus d'un est superflu. Pour le moment, les [b]axones[/b] supplémentaires n'apportent aucun avantage additionnel."
 
@@ -8916,6 +9168,7 @@ msgstr ""
 msgid "WIKI_CREATURE_EDITOR_COMMA_TECH_EDITOR"
 msgstr "Editeur de corps, éditeur de cellule"
 
+#, fuzzy
 msgid "WIKI_CYTOPLASM_EFFECTS"
 msgstr "N'importe quel organite peut remplacer le [b]cytoplasme[/b] sans cout supplémentaire en points de mutation (en dehors du cout de l'organite en question)."
 

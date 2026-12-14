@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-30 15:45+0200\n"
-"PO-Revision-Date: 2026-05-13 03:56+0000\n"
-"Last-Translator: Deleted User <noreply+56@weblate.org>\n"
+"POT-Creation-Date: 2026-12-09 16:48+0200\n"
+"PO-Revision-Date: 2026-11-13 17:46+0000\n"
+"Last-Translator: Henri Hyyryläinen <henri.hyyrylainen@gmail.com>\n"
 "Language-Team: Serbian (Cyrillic script) <https://translate.revolutionarygamesstudio.com/projects/thrive/thrive-game/sr_Cyrl/>\n"
 "Language: sr_Cyrl\n"
 "MIME-Version: 1.0\n"
@@ -370,7 +370,7 @@ msgid "AT_CURSOR"
 msgstr "На Курсору:"
 
 msgid "AUDIO_OUTPUT_DEVICE"
-msgstr "Уређај за аудио"
+msgstr "Уређај за аудио:"
 
 msgid "AUGUST"
 msgstr ""
@@ -410,6 +410,14 @@ msgstr "Цена осморегулације"
 
 msgid "AUTOSAVE_DURING_THE_GAME"
 msgstr "Аутоматско чување током игре"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER"
+msgstr "ПОТВРДИ"
+
+#, fuzzy
+msgid "AUTO_CALCULATE_GROWTH_ORDER_TOOLTIP"
+msgstr "Број популације од {0} променио се за {1} због: {2}"
 
 msgid "AUTO_EVO"
 msgstr "Аутоматска-Еволуција"
@@ -764,6 +772,9 @@ msgstr ""
 msgid "CANNOT_WRITE_SAVE"
 msgstr "Не може да гута"
 
+msgid "CANT_LOAD_INCOMPATIBLE_MOD"
+msgstr ""
+
 msgid "CANT_LOAD_MOD_INFO"
 msgstr ""
 
@@ -792,6 +803,9 @@ msgid "CATEGORY_VERY_LITTLE"
 msgstr ""
 
 msgid "CAUTIOUS"
+msgstr ""
+
+msgid "CAVITY_CELLS_NEED_NEIGHBOURS"
 msgstr ""
 
 #, fuzzy
@@ -853,12 +867,23 @@ msgstr ""
 msgid "CELL_BODY_MANUAL_LAYOUT_INSTRUCTIONS"
 msgstr ""
 
+msgid "CELL_IS_CAVITY"
+msgstr ""
+
+#, fuzzy
+msgid "CELL_IS_CAVITY_TOOLTIP"
+msgstr "Наставити"
+
 #, fuzzy
 msgid "CELL_LAYOUT_AVERAGE_SPECIALIZATION_TOOLTIP"
 msgstr "Наставити"
 
 msgid "CELL_LAYOUT_IS_BEING_CALCULATED"
 msgstr ""
+
+#, fuzzy
+msgid "CELL_SIZE"
+msgstr "Целулоза"
 
 #, fuzzy
 msgid "CELL_SPECIALIZATION_TOOLTIP"
@@ -886,6 +911,9 @@ msgstr "Изабрано име датотеке ({0}) већ постоји. П
 #, fuzzy
 msgid "CHANGE_DESCRIPTION_IS_TOO_LONG"
 msgstr "Опис:"
+
+msgid "CHANGE_GPU_IN_LAUNCHER"
+msgstr ""
 
 #, fuzzy
 msgid "CHANGE_ORGANISM_MEMBRANE_TYPE"
@@ -1110,6 +1138,14 @@ msgstr "популација:"
 msgid "COLONY_GROWTH_ORDER_EXPLANATION"
 msgstr "Број популације од {0} променио се за {1} због: {2}"
 
+#, fuzzy
+msgid "COLONY_ORGANELLE_ROTATION_INCREASE"
+msgstr "популација:"
+
+#, fuzzy
+msgid "COLONY_ORGANELLE_SPEED_INCREASE"
+msgstr "популација:"
+
 msgid "COLOUR"
 msgstr "Боја"
 
@@ -1278,6 +1314,22 @@ msgstr "Облак једињења"
 #, fuzzy
 msgid "COMPOUND_LEVEL_LOW"
 msgstr "Облак једињења"
+
+#, fuzzy
+msgid "COMPOUND_LEVEL_NONE"
+msgstr "Облак једињења"
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_FULL"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_MEDIUM"
+msgstr ""
+
+msgid "COMPOUND_LEVEL_OPTION_EFFECT_ON_EVENTS_NONE"
+msgstr ""
 
 msgid "COMPOUND_LEVEL_VERY_HIGH"
 msgstr ""
@@ -1948,6 +2000,9 @@ msgstr ""
 msgid "DIFFICULTY"
 msgstr ""
 
+msgid "DIFFICULTY_DETAILS_SIZE_COST_MULTIPLIER"
+msgstr ""
+
 msgid "DIFFICULTY_DETAILS_STRING"
 msgstr ""
 
@@ -2291,6 +2346,16 @@ msgstr ""
 "Да бисте прешли на следећу картицу уређивача, притисните следеће дугме у доњем десном углу."
 
 #, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_CAVITY"
+msgstr ""
+"Добродошли у Уредник Микроба.\n"
+"Овде можете прегледати шта се догодило од почетка игре или када сте последњи пут били у уредник. А затим унесите промене у своју врсту.\n"
+"\n"
+"На овој картици можете видети извештај о томе које врсте постоје, где и које су њихове популације. Такође можете видети промене животне средине на врху.\n"
+"\n"
+"Да бисте прешли на следећу картицу уређивача, притисните следеће дугме у доњем десном углу."
+
+#, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_CELL_DUPLICATION"
 msgstr ""
 "Добродошли у Уредник Микроба.\n"
@@ -2332,6 +2397,16 @@ msgstr ""
 
 #, fuzzy
 msgid "EDITOR_TUTORIAL_MULTICELLULAR_MACROSCOPIC_REQUIREMENTS"
+msgstr ""
+"Добродошли у Уредник Микроба.\n"
+"Овде можете прегледати шта се догодило од почетка игре или када сте последњи пут били у уредник. А затим унесите промене у своју врсту.\n"
+"\n"
+"На овој картици можете видети извештај о томе које врсте постоје, где и које су њихове популације. Такође можете видети промене животне средине на врху.\n"
+"\n"
+"Да бисте прешли на следећу картицу уређивача, притисните следеће дугме у доњем десном углу."
+
+#, fuzzy
+msgid "EDITOR_TUTORIAL_MULTICELLULAR_SPECIALIZATION_TIPS"
 msgstr ""
 "Добродошли у Уредник Микроба.\n"
 "Овде можете прегледати шта се догодило од почетка игре или када сте последњи пут били у уредник. А затим унесите промене у своју врсту.\n"
@@ -2797,6 +2872,9 @@ msgstr "Ватрени токсин"
 #, fuzzy
 msgid "FIRE_TOXIN_TOOLTIP"
 msgstr "Додајте ново везивање тастера"
+
+msgid "FIRST_CELL_CANNOT_BE_CAVITY"
+msgstr ""
 
 msgid "FLAGELLUM"
 msgstr "Бич"
@@ -4627,6 +4705,13 @@ msgstr ""
 "Пратите линију од ћелије до оближње глукозе."
 
 #, fuzzy
+msgid "MICROBE_STAGE_COLLECT_SEARCH_TEXT"
+msgstr ""
+"Сакупљајте глукозу (бели облаци) премештањем преко њих.\n"
+"Вашој ћелији је потребна глукоза да би произвела енергију да би остала жива.\n"
+"Пратите линију од ћелије до оближње глукозе."
+
+#, fuzzy
 msgid "MICROBE_STAGE_COLLECT_TEXT"
 msgstr ""
 "Сакупљајте глукозу (бели облаци) премештањем преко њих.\n"
@@ -4785,6 +4870,14 @@ msgid "MINIMUM_VERSION"
 msgstr "Верзија:"
 
 #, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE"
+msgstr "популација:"
+
+#, fuzzy
+msgid "MINUS_FROM_SPECIALIZATION_VALUE_INDENTED"
+msgstr "популација:"
+
+#, fuzzy
 msgid "MIN_VISIBLE_DATASET_WARNING"
 msgstr "Брисање овог чувања не може се опозвати. Да ли сте сигурни да желите трајно избрисати {0}?"
 
@@ -4870,6 +4963,9 @@ msgstr "Аутоматска-еволуција није успела"
 msgid "MOD_ASSEMBLY_CLASS_NOT_FOUND"
 msgstr ""
 
+msgid "MOD_ASSEMBLY_CLASS_TOOLTIP"
+msgstr ""
+
 msgid "MOD_ASSEMBLY_INIT_CALL_FAILED"
 msgstr ""
 
@@ -4877,6 +4973,9 @@ msgid "MOD_ASSEMBLY_LOAD_CALL_FAILED_EXCEPTION"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_LOAD_EXCEPTION"
+msgstr ""
+
+msgid "MOD_ASSEMBLY_TOOLTIP"
 msgstr ""
 
 msgid "MOD_ASSEMBLY_UNLOAD_CALL_FAILED"
@@ -4888,6 +4987,15 @@ msgstr ""
 msgid "MOD_AUTHOR"
 msgstr ""
 
+msgid "MOD_AUTHOR_TOOLTIP"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_TITLE"
+msgstr ""
+
+msgid "MOD_CONTAINS_CODE_WARNING"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_CREATION_FAILED"
 msgstr "Аутоматска-еволуција није успела"
@@ -4896,9 +5004,18 @@ msgstr "Аутоматска-еволуција није успела"
 msgid "MOD_DESCRIPTION"
 msgstr "Опис:"
 
+msgid "MOD_DESCRIPTION_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_EXTENDED_DESCRIPTION"
 msgstr "Нитрогеназа је протеин у стању да користи гасовити азот и ћелијску енергију у облику ATP за производњу амонијака, кључног хранљивог састојка за раст ћелија. Ово је процес који се назива анаеробна фиксација азота. Пошто је нитрогеназа суспендована директно у цитоплазми, околна течност врши ферментацију."
+
+msgid "MOD_EXTENDED_DESCRIPTION_TOOLTIP"
+msgstr ""
+
+msgid "MOD_FILE_NAME_CASE_MISMATCH"
+msgstr ""
 
 #, fuzzy
 msgid "MOD_HARMONY_LOAD_FAILED_EXCEPTION"
@@ -4914,13 +5031,28 @@ msgstr ""
 msgid "MOD_ICON_FILE"
 msgstr ""
 
+msgid "MOD_ICON_FILE_TOOLTIP"
+msgstr ""
+
+msgid "MOD_INCOMPATIBLE_WITH_THRIVE_VERSION"
+msgstr ""
+
 msgid "MOD_INFO_URL"
+msgstr ""
+
+msgid "MOD_INFO_URL_TOOLTIP"
 msgstr ""
 
 msgid "MOD_INTERNAL_NAME"
 msgstr ""
 
+msgid "MOD_INTERNAL_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_LICENSE"
+msgstr ""
+
+msgid "MOD_LICENSE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_LOAD_ERRORS"
@@ -4944,18 +5076,33 @@ msgstr "Учитати неважеће чување?"
 msgid "MOD_MAXIMUM_THRIVE"
 msgstr ""
 
+msgid "MOD_MAXIMUM_THRIVE_TOOLTIP"
+msgstr ""
+
 msgid "MOD_MINIMUM_THRIVE"
+msgstr ""
+
+msgid "MOD_MINIMUM_THRIVE_TOOLTIP"
 msgstr ""
 
 #, fuzzy
 msgid "MOD_NAME"
 msgstr "Име:"
 
+msgid "MOD_NAME_TOOLTIP"
+msgstr ""
+
 #, fuzzy
 msgid "MOD_PCK_NAME"
 msgstr "Назив Зоне"
 
+msgid "MOD_PCK_NAME_TOOLTIP"
+msgstr ""
+
 msgid "MOD_RECOMMENDED_THRIVE"
+msgstr ""
+
+msgid "MOD_RECOMMENDED_THRIVE_TOOLTIP"
 msgstr ""
 
 msgid "MOD_TO_UPLOAD"
@@ -4967,6 +5114,9 @@ msgstr ""
 #, fuzzy
 msgid "MOD_VERSION"
 msgstr "Верзија:"
+
+msgid "MOD_VERSION_TOOLTIP"
+msgstr ""
 
 msgid "MONITOR_AUTO"
 msgstr ""
@@ -5359,6 +5509,9 @@ msgstr "Покрет"
 msgid "NO_AI"
 msgstr ""
 
+msgid "NO_COMPATIBLE_MODS_TO_ENABLE"
+msgstr ""
+
 msgid "NO_DATA_TO_SHOW"
 msgstr ""
 
@@ -5585,6 +5738,10 @@ msgid "ORGANELLE_AXON_DESCRIPTION"
 msgstr "Избодите друге ћелије са ово."
 
 #, fuzzy
+msgid "ORGANELLE_AXON_PROCESSES_DESCRIPTION"
+msgstr "Избодите друге ћелије са ово."
+
+#, fuzzy
 msgid "ORGANELLE_CATEGORY_MACROSCOPIC"
 msgstr "Поставите органелу"
 
@@ -5637,6 +5794,10 @@ msgstr "Органеле"
 #, fuzzy
 msgid "ORGANELLE_UNLOCKS_ENABLED_EXPLANATION"
 msgstr "Избодите друге ћелије са ово."
+
+#, fuzzy
+msgid "ORGANISM_SIZE_PENALTY_TOOLTIP"
+msgstr "Наставити"
 
 msgid "ORGANISM_STATISTICS"
 msgstr "Статистика Организма"
@@ -6099,6 +6260,10 @@ msgstr ""
 
 msgid "PROCESS_INACTIVE"
 msgstr ""
+
+#, fuzzy
+msgid "PROCESS_PANEL_EXPLANATION"
+msgstr "Број популације од {0} променио се за {1} због: {2}"
 
 #, fuzzy
 msgid "PROCESS_PANEL_EXPLANATION_TITLE"
@@ -6621,6 +6786,14 @@ msgid "SCALING_ON_INVERSE"
 msgstr ""
 
 #, fuzzy
+msgid "SCREENSHOT_SAVED"
+msgstr "Снимите екран"
+
+#, fuzzy
+msgid "SCREENSHOT_SAVE_FAILED"
+msgstr "Сачување није успело"
+
+#, fuzzy
 msgid "SCREEN_EFFECT"
 msgstr "Спољни ефекти:"
 
@@ -6774,6 +6947,33 @@ msgstr "Број популације од {0} променио се за {1} з
 msgid "SFX_VOLUME"
 msgstr "Том од звучних ефеката"
 
+msgid "SHADOW_FILTERING"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_HARD"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_HIGH"
+msgstr "Додајте ново везивање тастера"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_LOW"
+msgstr ""
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_MEDIUM"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_FILTERING_OPTION_SOFT_ULTRA"
+msgstr "Додајте ново везивање тастера"
+
+msgid "SHADOW_FILTERING_OPTION_SOFT_VERY_LOW"
+msgstr ""
+
+#, fuzzy
+msgid "SHADOW_RESOLUTION"
+msgstr "Резолуција:"
+
 msgid "SHIFT"
 msgstr "Shift"
 
@@ -6918,6 +7118,18 @@ msgid "SIXTEEN_TIMES"
 msgstr "Врсте Присутне"
 
 msgid "SIZE_COLON"
+msgstr "Величина:"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER"
+msgstr "Цена осморегулације"
+
+#, fuzzy
+msgid "SIZE_COST_MULTIPLIER_EXPLANATION"
+msgstr "Цена осморегулације"
+
+#, fuzzy
+msgid "SIZE_PENALTY_COLON"
 msgstr "Величина:"
 
 msgid "SLIDESHOW"
@@ -7783,6 +7995,10 @@ msgstr "Додајте ново везивање тастера"
 msgid "TOLERANCE_RANGE_LABEL"
 msgstr ""
 
+#, fuzzy
+msgid "TOLERANCE_UPKEEP_COST"
+msgstr "Врсте Присутне"
+
 msgid "TOOLS"
 msgstr "Алати"
 
@@ -8125,6 +8341,13 @@ msgstr ""
 
 #, fuzzy
 msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_FULL_TEXT"
+msgstr ""
+"За контролу ћелије користите тастере приказане у близини ћелије (центар екрана) и мишем за контролу оријентације ћелије.\n"
+"\n"
+"Покушајте неколико тастера неколико секунди да бисте наставили."
+
+#, fuzzy
+msgid "TUTORIAL_MICROBE_STAGE_ENGULFMENT_SEARCH_TEXT"
 msgstr ""
 "За контролу ћелије користите тастере приказане у близини ћелије (центар екрана) и мишем за контролу оријентације ћелије.\n"
 "\n"
